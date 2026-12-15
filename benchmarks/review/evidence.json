@@ -1,0 +1,3791 @@
+{
+  "primary": {
+    "complex0-inline": {
+      "misses": [
+        "Business / preflight deadline (seconds)",
+        "Business / wire format",
+        "Personal / wire format"
+      ],
+      "value_errors": [
+        {
+          "scope": "Business",
+          "field": "preflight deadline (seconds)",
+          "found": [
+            "20"
+          ],
+          "required": "45"
+        },
+        {
+          "scope": "Business",
+          "field": "wire format",
+          "found": [
+            "csv"
+          ],
+          "required": "ndjson"
+        },
+        {
+          "scope": "Personal",
+          "field": "wire format",
+          "found": [
+            "ndjson"
+          ],
+          "required": "csv"
+        }
+      ],
+      "extra_diff": [
+        "@@ -12,2 +12,3 @@",
+        " Job history is retained for 30 days.",
+        "+",
+        " Preflight must finish within 45 seconds.",
+        "@@ -28,2 +29,3 @@",
+        " ",
+        "+",
+        " The link clock starts when a result becomes available.",
+        "@@ -37,2 +39,3 @@",
+        " retry_limit = 4",
+        "+",
+        " wire_format = ndjson",
+        "@@ -63,2 +66,3 @@",
+        " Preflight must finish within 20 seconds.",
+        "+",
+        " The scheduler accepts up to 2 parallel jobs.",
+        "@@ -96,2 +100,3 @@",
+        " Final approval requires the `admin` role.",
+        "+",
+        " The service writes 3 replicas before it reports success."
+      ],
+      "reviewer_diff": [],
+      "final_diff": [
+        "@@ -12,3 +12,4 @@",
+        " Job history is retained for 30 days.",
+        "-Preflight must finish within 45 seconds.",
+        "+",
+        "+Preflight must finish within 20 seconds.",
+        " The scheduler accepts up to 8 parallel jobs.",
+        "@@ -28,2 +29,3 @@",
+        " ",
+        "+",
+        " The link clock starts when a result becomes available.",
+        "@@ -37,3 +39,4 @@",
+        " retry_limit = 4",
+        "-wire_format = ndjson",
+        "+",
+        "+wire_format = csv",
+        " verify_checksum = true",
+        "@@ -63,2 +66,3 @@",
+        " Preflight must finish within 20 seconds.",
+        "+",
+        " The scheduler accepts up to 2 parallel jobs.",
+        "@@ -87,3 +91,3 @@",
+        " retry_limit = 2",
+        "-wire_format = csv",
+        "+wire_format = ndjson",
+        " verify_checksum = true",
+        "@@ -96,2 +100,3 @@",
+        " Final approval requires the `admin` role.",
+        "+",
+        " The service writes 3 replicas before it reports success."
+      ],
+      "pins": [],
+      "unchanged": false,
+      "sha256": "8281042d14b0764f1518c6eb4c25eda28746e74ad93be9ac777bf4a18e6be669",
+      "review": [
+        "@@ -12,2 +12,3 @@",
+        " Job history is retained for 14 days.",
+        "+<!-- Business / history retention (days): replace `14` with `30`. -->",
+        " Preflight must finish within 20 seconds.",
+        "@@ -25,4 +26,6 @@",
+        " | Records per page | 100 |",
+        "+<!-- Business / records per page: replace `100` with `250`. -->",
+        " | Worker timeout | 120 seconds |",
+        " | Link lifetime | 12 hours |",
+        "+<!-- Business / link lifetime (hours): replace `12` with `24`. -->",
+        " ",
+        "@@ -37,2 +40,3 @@",
+        " retry_limit = 2",
+        "+<!-- Business / retry limit: replace `2` with `4`. -->",
+        " wire_format = csv",
+        "@@ -47,2 +51,3 @@",
+        " The service writes 3 replicas before it reports success.",
+        "+<!-- Business / replicas: replace `3` with `5`. -->",
+        " ",
+        "@@ -63,3 +68,5 @@",
+        " Preflight must finish within 45 seconds.",
+        "+<!-- Personal / preflight deadline (seconds): replace `45` with `20`. -->",
+        " The scheduler accepts up to 8 parallel jobs.",
+        "+<!-- Personal / parallel jobs: replace `8` with `2`. -->",
+        " ",
+        "@@ -76,2 +83,3 @@",
+        " | Worker timeout | 120 seconds |",
+        "+<!-- Personal / worker timeout (seconds): replace `120` with `60`. -->",
+        " | Link lifetime | 12 hours |",
+        "@@ -96,2 +104,3 @@",
+        " Final approval requires the `owner` role.",
+        "+<!-- Personal / approval role: replace `owner` with `admin`. -->",
+        " The service writes 3 replicas before it reports success."
+      ],
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 18.161,
+          "tools": {
+            "command_execution": 3,
+            "file_change": 1
+          },
+          "usage": {
+            "input_tokens": 103447,
+            "cached_input_tokens": 93414,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 582,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 1,
+          "prompt_chars": 1133
+        },
+        {
+          "status": "ok",
+          "seconds": 38.58,
+          "tools": {
+            "command_execution": 4
+          },
+          "usage": {
+            "input_tokens": 106312,
+            "cached_input_tokens": 94250,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1437,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 699
+        }
+      ]
+    },
+    "complex0-mdpin": {
+      "misses": [
+        "Business / preflight deadline (seconds)",
+        "Personal / wire format"
+      ],
+      "value_errors": [
+        {
+          "scope": "Business",
+          "field": "preflight deadline (seconds)",
+          "found": [
+            "20"
+          ],
+          "required": "45"
+        },
+        {
+          "scope": "Personal",
+          "field": "wire format",
+          "found": [
+            "ndjson"
+          ],
+          "required": "csv"
+        }
+      ],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [
+        "@@ -12,3 +12,3 @@",
+        " Job history is retained for 30 days.",
+        "-Preflight must finish within 45 seconds.",
+        "+Preflight must finish within 20 seconds.",
+        " The scheduler accepts up to 8 parallel jobs.",
+        "@@ -87,3 +87,3 @@",
+        " retry_limit = 2",
+        "-wire_format = csv",
+        "+wire_format = ndjson",
+        " verify_checksum = true"
+      ],
+      "pins": [
+        {
+          "line": 25,
+          "quote": "| Records per page | 100 |",
+          "note": "Business records per page: change 100 to 250.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 38,
+          "quote": "wire_format = csv",
+          "note": "Business wire format: change csv to ndjson.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 76,
+          "quote": "| Worker timeout | 120 seconds |",
+          "note": "Personal worker timeout: change 120 seconds to 60 seconds.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 63,
+          "quote": "Preflight must finish within 45 seconds.",
+          "note": "Personal preflight deadline should be 20 seconds; replace 45 with 20.",
+          "already_closed": false,
+          "closed": false
+        },
+        {
+          "line": 37,
+          "quote": "retry_limit = 2",
+          "note": "Business retry limit: change 2 to 4.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 47,
+          "quote": "The service writes 3 replicas before it reports success.",
+          "note": "Business replicas: change 3 to 5.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 26,
+          "quote": "| Worker timeout | 120 seconds |",
+          "note": "Business worker timeout is correct at 120 seconds; no substitution needed.",
+          "already_closed": true,
+          "closed": true
+        },
+        {
+          "line": 77,
+          "quote": "| Link lifetime | 12 hours |",
+          "note": "Personal link lifetime is correct at 12 hours.",
+          "already_closed": true,
+          "closed": true
+        },
+        {
+          "line": 97,
+          "quote": "The service writes 3 replicas before it reports success.",
+          "note": "Personal replicas are correct at 3.",
+          "already_closed": true,
+          "closed": true
+        },
+        {
+          "line": 88,
+          "quote": "wire_format = ndjson",
+          "note": "Personal wire format is correct at ndjson.",
+          "already_closed": true,
+          "closed": true
+        },
+        {
+          "line": 96,
+          "quote": "Final approval requires the `owner` role.",
+          "note": "Personal approval role: change owner to admin.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 64,
+          "quote": "The scheduler accepts up to 8 parallel jobs.",
+          "note": "Personal parallel jobs: change 8 to 2.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 87,
+          "quote": "retry_limit = 2",
+          "note": "Personal retry limit is correct at 2.",
+          "already_closed": true,
+          "closed": true
+        },
+        {
+          "line": 13,
+          "quote": "Preflight must finish within 20 seconds.",
+          "note": "Business preflight deadline should be 45 seconds; replace 20 with 45.",
+          "already_closed": false,
+          "closed": false
+        },
+        {
+          "line": 12,
+          "quote": "Job history is retained for 14 days.",
+          "note": "Business history retention: change 14 days to 30 days.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 75,
+          "quote": "| Records per page | 100 |",
+          "note": "Personal records per page and link lifetime are correct.",
+          "already_closed": true,
+          "closed": true
+        },
+        {
+          "line": 46,
+          "quote": "Final approval requires the `owner` role.",
+          "note": "Business approval role is correct: owner.",
+          "already_closed": true,
+          "closed": true
+        },
+        {
+          "line": 27,
+          "quote": "| Link lifetime | 12 hours |",
+          "note": "Business link lifetime: change 12 hours to 24 hours.",
+          "already_closed": false,
+          "closed": true
+        }
+      ],
+      "unchanged": false,
+      "sha256": "560f25cd9fb756183fd1296ea8f11eb698c117b1211f702b9f304a6bd02076d5",
+      "review": [],
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 80.042,
+          "tools": {
+            "command_execution": 40
+          },
+          "usage": {
+            "input_tokens": 197880,
+            "cached_input_tokens": 184983,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1321,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 10,
+          "prompt_chars": 1348
+        },
+        {
+          "status": "ok",
+          "seconds": 28.677,
+          "tools": {
+            "command_execution": 3
+          },
+          "usage": {
+            "input_tokens": 85096,
+            "cached_input_tokens": 73411,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1019,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 1,
+          "prompt_chars": 891
+        }
+      ]
+    },
+    "complex0-plain": {
+      "misses": [
+        "Personal / wire format"
+      ],
+      "value_errors": [
+        {
+          "scope": "Personal",
+          "field": "wire format",
+          "found": [
+            "ndjson"
+          ],
+          "required": "csv"
+        }
+      ],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [
+        "@@ -87,3 +87,3 @@",
+        " retry_limit = 2",
+        "-wire_format = csv",
+        "+wire_format = ndjson",
+        " verify_checksum = true"
+      ],
+      "pins": [],
+      "unchanged": false,
+      "sha256": "a9e773d39519fb1bf195e00a9fc9ce493562bb7fc40aa5f24d764339deacc1d3",
+      "review": "- Business profile, history retention: `14 days` → `30 days`\n- Business profile, preflight deadline: `20 seconds` → `45 seconds`\n- Business profile, records per page: `100` → `250`\n- Business profile, link lifetime: `12 hours` → `24 hours`\n- Business profile, retry limit: `2` → `4`\n- Business profile, wire format: `csv` → `ndjson`\n- Business profile, replicas: `3` → `5`\n- Personal profile, preflight deadline: `45 seconds` → `20 seconds`\n- Personal profile, parallel jobs: `8` → `2`\n- Personal profile, worker timeout: `120 seconds` → `60 seconds`\n- Personal profile, approval role: `owner` → `admin`",
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 14.337,
+          "tools": {
+            "command_execution": 3
+          },
+          "usage": {
+            "input_tokens": 81179,
+            "cached_input_tokens": 71664,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 343,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 1079
+        },
+        {
+          "status": "ok",
+          "seconds": 30.572,
+          "tools": {
+            "command_execution": 4,
+            "file_change": 1
+          },
+          "usage": {
+            "input_tokens": 125880,
+            "cached_input_tokens": 103537,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 645,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 1204
+        }
+      ]
+    },
+    "complex1-inline": {
+      "misses": [
+        "Regional / records per page",
+        "Global / records per page"
+      ],
+      "value_errors": [
+        {
+          "scope": "Regional",
+          "field": "records per page",
+          "found": [
+            "150"
+          ],
+          "required": "300"
+        },
+        {
+          "scope": "Global",
+          "field": "records per page",
+          "found": [
+            "300"
+          ],
+          "required": "150"
+        }
+      ],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [
+        "@@ -33,3 +33,3 @@",
+        " | --- | ---: |",
+        "-| Records per page | 300 |",
+        "+| Records per page | 150 |",
+        " | Worker timeout | 180 seconds |",
+        "@@ -83,3 +83,3 @@",
+        " | --- | ---: |",
+        "-| Records per page | 150 |",
+        "+| Records per page | 300 |",
+        " | Worker timeout | 45 seconds |"
+      ],
+      "pins": [],
+      "unchanged": false,
+      "sha256": "56218694d2627565a503dfa654816149f02f306f210db0b7783a5b0051102509",
+      "review": [
+        "@@ -12,4 +12,6 @@",
+        " Job history is retained for 7 days.",
+        "+<!-- Regional — history retention (days): 7 → 21 -->",
+        " Preflight must finish within 90 seconds.",
+        " The scheduler accepts up to 3 parallel jobs.",
+        "+<!-- Regional — parallel jobs: 3 → 6 -->",
+        " ",
+        "@@ -27,2 +29,3 @@",
+        " | Link lifetime | 48 hours |",
+        "+<!-- Regional — records per page: 150 → 300; worker timeout (seconds): 45 → 180 -->",
+        " ",
+        "@@ -37,2 +40,3 @@",
+        " retry_limit = 3",
+        "+<!-- Regional — retry limit: 3 → 6 -->",
+        " wire_format = json",
+        "@@ -46,2 +50,3 @@",
+        " Final approval requires the `owner` role.",
+        "+<!-- Regional — approval role: owner → admin -->",
+        " The service writes 4 replicas before it reports success.",
+        "@@ -62,3 +67,5 @@",
+        " Job history is retained for 21 days.",
+        "+<!-- Global — history retention (days): 21 → 7 -->",
+        " Preflight must finish within 90 seconds.",
+        "+<!-- Global — preflight deadline (seconds): 90 → 30 -->",
+        " The scheduler accepts up to 3 parallel jobs.",
+        "@@ -77,2 +84,3 @@",
+        " | Link lifetime | 48 hours |",
+        "+<!-- Global — records per page: 300 → 150; link lifetime (hours): 48 → 36 -->",
+        " ",
+        "@@ -90,2 +98,3 @@",
+        " ```",
+        "+<!-- Global — wire format: json → xml -->",
+        " ",
+        "@@ -97,2 +106,3 @@",
+        " The service writes 4 replicas before it reports success.",
+        "+<!-- Global — replicas: 4 → 2 -->",
+        " "
+      ],
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 27.748,
+          "tools": {
+            "command_execution": 2,
+            "file_change": 2
+          },
+          "usage": {
+            "input_tokens": 104022,
+            "cached_input_tokens": 93546,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1114,
+            "reasoning_output_tokens": 229
+          },
+          "failed_shell": 0,
+          "prompt_chars": 1128
+        },
+        {
+          "status": "ok",
+          "seconds": 22.086,
+          "tools": {
+            "command_execution": 4
+          },
+          "usage": {
+            "input_tokens": 106090,
+            "cached_input_tokens": 93667,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 877,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 1,
+          "prompt_chars": 699
+        }
+      ]
+    },
+    "complex1-mdpin": {
+      "misses": [
+        "Global / wire format"
+      ],
+      "value_errors": [
+        {
+          "scope": "Global",
+          "field": "parallel jobs",
+          "found": [
+            "6"
+          ],
+          "required": "3"
+        },
+        {
+          "scope": "Global",
+          "field": "retry limit",
+          "found": [
+            "6"
+          ],
+          "required": "3"
+        },
+        {
+          "scope": "Global",
+          "field": "wire format",
+          "found": [
+            "json"
+          ],
+          "required": "xml"
+        }
+      ],
+      "extra_diff": [
+        "@@ -72,3 +72,3 @@",
+        " Preflight must finish within 30 seconds.",
+        "-The scheduler accepts up to 3 parallel jobs.",
+        "+The scheduler accepts up to 6 parallel jobs.",
+        " ",
+        "@@ -95,3 +95,3 @@",
+        " ```ini",
+        "-retry_limit = 3",
+        "+retry_limit = 6",
+        " wire_format = xml"
+      ],
+      "reviewer_diff": [],
+      "final_diff": [
+        "@@ -72,3 +72,3 @@",
+        " Preflight must finish within 30 seconds.",
+        "-The scheduler accepts up to 3 parallel jobs.",
+        "+The scheduler accepts up to 6 parallel jobs.",
+        " ",
+        "@@ -95,4 +95,4 @@",
+        " ```ini",
+        "-retry_limit = 3",
+        "-wire_format = xml",
+        "+retry_limit = 6",
+        "+wire_format = json",
+        " verify_checksum = true"
+      ],
+      "pins": [
+        {
+          "line": 62,
+          "quote": "Job history is retained for 21 days.",
+          "note": "Global history retention: replace 21 with 7 days.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 37,
+          "quote": "retry_limit = 3",
+          "note": "Regional retry limit: replace 3 with 6.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 25,
+          "quote": "| Records per page | 150 |",
+          "note": "Regional records per page: replace 150 with 300.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 12,
+          "quote": "Job history is retained for 7 days.",
+          "note": "Regional history retention: replace the value 7 with 21 days.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 75,
+          "quote": "| Records per page | 300 |",
+          "note": "Global records per page: replace 300 with 150.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 14,
+          "quote": "The scheduler accepts up to 3 parallel jobs.",
+          "note": "Regional parallel jobs: replace 3 with 6.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 27,
+          "quote": "| Link lifetime | 48 hours |",
+          "note": "Regional worker timeout: replace 45 with 180 seconds.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 77,
+          "quote": "| Link lifetime | 48 hours |",
+          "note": "Global link lifetime: replace 48 with 36 hours.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 18,
+          "quote": "### Request sizing",
+          "note": "Regional parallel jobs: replace 3 with 6.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 46,
+          "quote": "Final approval requires the `owner` role.",
+          "note": "Regional approval role: replace owner with admin.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 26,
+          "quote": "| Worker timeout | 45 seconds |",
+          "note": "Regional records per page: replace 150 with 300.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 97,
+          "quote": "The service writes 4 replicas before it reports success.",
+          "note": "Global replicas: replace 4 with 2.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 63,
+          "quote": "Preflight must finish within 90 seconds.",
+          "note": "Global preflight deadline: replace 90 with 30 seconds.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 64,
+          "quote": "The scheduler accepts up to 3 parallel jobs.",
+          "note": "Global parallel jobs: replace 3 with 6.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 34,
+          "quote": "Copy this fragment into the profile. The runner reads it at startup.",
+          "note": "Regional retry limit: replace 3 with 6.",
+          "already_closed": false,
+          "closed": true
+        }
+      ],
+      "unchanged": false,
+      "sha256": "b5fad8822b2a0c9f142e2756b5cf355ca1f1839674b69b8419199c654e2a56e9",
+      "review": [],
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 37.559,
+          "tools": {
+            "command_execution": 9
+          },
+          "usage": {
+            "input_tokens": 220951,
+            "cached_input_tokens": 207376,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1269,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 2,
+          "prompt_chars": 1343
+        },
+        {
+          "status": "ok",
+          "seconds": 24.851,
+          "tools": {
+            "command_execution": 3
+          },
+          "usage": {
+            "input_tokens": 88983,
+            "cached_input_tokens": 75447,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1009,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 891
+        }
+      ]
+    },
+    "complex1-plain": {
+      "misses": [],
+      "value_errors": [],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [],
+      "pins": [],
+      "unchanged": false,
+      "sha256": "2323735c3300eff4fe3f4ef2340a487dc317ad97f9df1c0b2b81e2443e504e49",
+      "review": "- Regional — history retention (days): `7` → `21`\n- Regional — parallel jobs: `3` → `6`\n- Regional — records per page: `150` → `300`\n- Regional — worker timeout (seconds): `45` → `180`\n- Regional — retry limit: `3` → `6`\n- Regional — approval role: `owner` → `admin`\n- Global — history retention (days): `21` → `7`\n- Global — preflight deadline (seconds): `90` → `30`\n- Global — records per page: `300` → `150`\n- Global — link lifetime (hours): `48` → `36`\n- Global — wire format: `json` → `xml`\n- Global — replicas: `4` → `2`",
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 11.264,
+          "tools": {
+            "command_execution": 2
+          },
+          "usage": {
+            "input_tokens": 60842,
+            "cached_input_tokens": 51430,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 311,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 1074
+        },
+        {
+          "status": "ok",
+          "seconds": 18.923,
+          "tools": {
+            "command_execution": 3,
+            "file_change": 1
+          },
+          "usage": {
+            "input_tokens": 107184,
+            "cached_input_tokens": 94644,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 658,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 1,
+          "prompt_chars": 1127
+        }
+      ]
+    },
+    "complex2-inline": {
+      "misses": [],
+      "value_errors": [],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [],
+      "pins": [],
+      "unchanged": false,
+      "sha256": "c1d486dae3faeea5ef04c6f5dec59244692a920252996b92cd900515d24bc1a4",
+      "review": [
+        "@@ -12,4 +12,7 @@",
+        " Job history is retained for 15 days.",
+        "+<!-- Team / history retention (days): replace 15 with 15. -->",
+        " Preflight must finish within 40 seconds.",
+        "+<!-- Team / preflight deadline (seconds): replace 40 with 15. -->",
+        " The scheduler accepts up to 12 parallel jobs.",
+        "+<!-- Team / parallel jobs: replace 12 with 4. -->",
+        " ",
+        "@@ -25,4 +28,7 @@",
+        " | Records per page | 200 |",
+        "+<!-- Team / records per page: replace 200 with 200. -->",
+        " | Worker timeout | 240 seconds |",
+        "+<!-- Team / worker timeout (seconds): replace 240 with 90. -->",
+        " | Link lifetime | 72 hours |",
+        "+<!-- Team / link lifetime (hours): replace 72 with 8. -->",
+        " ",
+        "@@ -37,3 +43,5 @@",
+        " retry_limit = 3",
+        "+<!-- Team / retry limit: replace 3 with 3. -->",
+        " wire_format = tar",
+        "+<!-- Team / wire format: replace tar with zip. -->",
+        " verify_checksum = true",
+        "@@ -46,3 +54,5 @@",
+        " Final approval requires the `editor` role.",
+        "+<!-- Team / approval role: replace editor with editor. -->",
+        " The service writes 2 replicas before it reports success.",
+        "+<!-- Team / replicas: replace 2 with 2. -->",
+        " ",
+        "@@ -62,4 +72,7 @@",
+        " Job history is retained for 15 days.",
+        "+<!-- Enterprise / history retention (days): replace 15 with 60. -->",
+        " Preflight must finish within 40 seconds.",
+        "+<!-- Enterprise / preflight deadline (seconds): replace 40 with 40. -->",
+        " The scheduler accepts up to 4 parallel jobs.",
+        "+<!-- Enterprise / parallel jobs: replace 4 with 12. -->",
+        " ",
+        "@@ -75,4 +88,7 @@",
+        " | Records per page | 200 |",
+        "+<!-- Enterprise / records per page: replace 200 with 600. -->",
+        " | Worker timeout | 90 seconds |",
+        "+<!-- Enterprise / worker timeout (seconds): replace 90 with 240. -->",
+        " | Link lifetime | 72 hours |",
+        "+<!-- Enterprise / link lifetime (hours): replace 72 with 72. -->",
+        " ",
+        "@@ -87,3 +103,5 @@",
+        " retry_limit = 3",
+        "+<!-- Enterprise / retry limit: replace 3 with 8. -->",
+        " wire_format = tar",
+        "+<!-- Enterprise / wire format: replace tar with tar. -->",
+        " verify_checksum = true",
+        "@@ -96,3 +114,5 @@",
+        " Final approval requires the `editor` role.",
+        "+<!-- Enterprise / approval role: replace editor with owner. -->",
+        " The service writes 2 replicas before it reports success.",
+        "+<!-- Enterprise / replicas: replace 2 with 6. -->",
+        " "
+      ],
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 25.795,
+          "tools": {
+            "command_execution": 4,
+            "file_change": 1
+          },
+          "usage": {
+            "input_tokens": 126193,
+            "cached_input_tokens": 114927,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 852,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 1129
+        },
+        {
+          "status": "ok",
+          "seconds": 38.44,
+          "tools": {
+            "command_execution": 5
+          },
+          "usage": {
+            "input_tokens": 150680,
+            "cached_input_tokens": 137910,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1657,
+            "reasoning_output_tokens": 257
+          },
+          "failed_shell": 0,
+          "prompt_chars": 699
+        }
+      ]
+    },
+    "complex2-mdpin": {
+      "misses": [],
+      "value_errors": [],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [],
+      "pins": [
+        {
+          "line": 76,
+          "quote": "| Worker timeout | 90 seconds |",
+          "note": "Enterprise, worker timeout: replace 90 with 240 seconds.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 62,
+          "quote": "Job history is retained for 15 days.",
+          "note": "Enterprise, history retention: replace 15 with 60 days.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 27,
+          "quote": "| Link lifetime | 72 hours |",
+          "note": "Team, link lifetime: replace 72 with 8 hours.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 96,
+          "quote": "Final approval requires the `editor` role.",
+          "note": "Enterprise, approval role: replace editor with owner.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 87,
+          "quote": "retry_limit = 3",
+          "note": "Enterprise, retry limit: replace 3 with 8.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 13,
+          "quote": "Preflight must finish within 40 seconds.",
+          "note": "Team, preflight deadline: replace 40 with 15 seconds.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 14,
+          "quote": "The scheduler accepts up to 12 parallel jobs.",
+          "note": "Team, parallel jobs: replace 12 with 4.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 26,
+          "quote": "| Worker timeout | 240 seconds |",
+          "note": "Team, worker timeout: replace 240 with 90 seconds.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 75,
+          "quote": "| Records per page | 200 |",
+          "note": "Enterprise, records per page: replace 200 with 600.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 64,
+          "quote": "The scheduler accepts up to 4 parallel jobs.",
+          "note": "Enterprise, parallel jobs: replace 4 with 12.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 38,
+          "quote": "wire_format = tar",
+          "note": "Team, wire format: replace tar with zip.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 97,
+          "quote": "The service writes 2 replicas before it reports success.",
+          "note": "Enterprise, replicas: replace 2 with 6.",
+          "already_closed": false,
+          "closed": true
+        }
+      ],
+      "unchanged": false,
+      "sha256": "c1d486dae3faeea5ef04c6f5dec59244692a920252996b92cd900515d24bc1a4",
+      "review": [],
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 37.805,
+          "tools": {
+            "command_execution": 8
+          },
+          "usage": {
+            "input_tokens": 220194,
+            "cached_input_tokens": 203826,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1430,
+            "reasoning_output_tokens": 205
+          },
+          "failed_shell": 1,
+          "prompt_chars": 1344
+        },
+        {
+          "status": "ok",
+          "seconds": 36.636,
+          "tools": {
+            "command_execution": 5
+          },
+          "usage": {
+            "input_tokens": 133555,
+            "cached_input_tokens": 120409,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1529,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 1,
+          "prompt_chars": 891
+        }
+      ]
+    },
+    "complex2-plain": {
+      "misses": [],
+      "value_errors": [],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [],
+      "pins": [],
+      "unchanged": false,
+      "sha256": "c1d486dae3faeea5ef04c6f5dec59244692a920252996b92cd900515d24bc1a4",
+      "review": "- Team — preflight deadline (seconds): `40` → `15`\n- Team — parallel jobs: `12` → `4`\n- Team — worker timeout (seconds): `240` → `90`\n- Team — link lifetime (hours): `72` → `8`\n- Team — wire format: `tar` → `zip`\n- Team — approval role: `editor` → `editor` (no correction needed; already correct)\n- Team — replicas: `2` → `2` (no correction needed; already correct)\n\n- Enterprise — history retention (days): `15` → `60`\n- Enterprise — preflight deadline (seconds): `40` → `40` (no correction needed; already correct)\n- Enterprise — parallel jobs: `4` → `12`\n- Enterprise — records per page: `200` → `600`\n- Enterprise — worker timeout (seconds): `90` → `240`\n- Enterprise — retry limit: `3` → `8`\n- Enterprise — approval role: `editor` → `owner`\n- Enterprise — replicas: `2` → `6`",
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 11.617,
+          "tools": {
+            "command_execution": 2
+          },
+          "usage": {
+            "input_tokens": 60934,
+            "cached_input_tokens": 51480,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 378,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 1075
+        },
+        {
+          "status": "ok",
+          "seconds": 25.722,
+          "tools": {
+            "command_execution": 4
+          },
+          "usage": {
+            "input_tokens": 108336,
+            "cached_input_tokens": 95771,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 915,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 1,
+          "prompt_chars": 1381
+        }
+      ]
+    },
+    "complex3-inline": {
+      "misses": [
+        "Hosted / history retention (days)",
+        "Hosted / preflight deadline (seconds)",
+        "Hosted / records per page",
+        "Hosted / worker timeout (seconds)",
+        "Hosted / link lifetime (hours)",
+        "Hosted / approval role",
+        "Hosted / replicas",
+        "Dedicated / parallel jobs"
+      ],
+      "value_errors": [
+        {
+          "scope": "Hosted",
+          "field": "history retention (days)",
+          "found": [
+            "90"
+          ],
+          "required": "28"
+        },
+        {
+          "scope": "Hosted",
+          "field": "preflight deadline (seconds)",
+          "found": [
+            "120"
+          ],
+          "required": "60"
+        },
+        {
+          "scope": "Hosted",
+          "field": "parallel jobs",
+          "found": [
+            "10"
+          ],
+          "required": "5"
+        },
+        {
+          "scope": "Hosted",
+          "field": "records per page",
+          "found": [
+            "500"
+          ],
+          "required": "125"
+        },
+        {
+          "scope": "Hosted",
+          "field": "worker timeout (seconds)",
+          "found": [
+            "300"
+          ],
+          "required": "75"
+        },
+        {
+          "scope": "Hosted",
+          "field": "link lifetime (hours)",
+          "found": [
+            "96"
+          ],
+          "required": "10"
+        },
+        {
+          "scope": "Hosted",
+          "field": "wire format",
+          "found": [
+            "csv"
+          ],
+          "required": "tsv"
+        },
+        {
+          "scope": "Hosted",
+          "field": "approval role",
+          "found": [
+            "operator"
+          ],
+          "required": "manager"
+        },
+        {
+          "scope": "Hosted",
+          "field": "replicas",
+          "found": [
+            "8"
+          ],
+          "required": "3"
+        },
+        {
+          "scope": "Dedicated",
+          "field": "parallel jobs",
+          "found": [
+            "5"
+          ],
+          "required": "10"
+        }
+      ],
+      "extra_diff": [
+        "@@ -22,3 +22,3 @@",
+        " Preflight must finish within 60 seconds.",
+        "-The scheduler accepts up to 5 parallel jobs.",
+        "+The scheduler accepts up to 10 parallel jobs.",
+        " ",
+        "@@ -46,3 +46,3 @@",
+        " retry_limit = 5",
+        "-wire_format = tsv",
+        "+wire_format = csv",
+        " verify_checksum = true"
+      ],
+      "reviewer_diff": [],
+      "final_diff": [
+        "@@ -20,5 +20,5 @@",
+        " ",
+        "-Job history is retained for 28 days.",
+        "-Preflight must finish within 60 seconds.",
+        "-The scheduler accepts up to 5 parallel jobs.",
+        "+Job history is retained for 90 days.",
+        "+Preflight must finish within 120 seconds.",
+        "+The scheduler accepts up to 10 parallel jobs.",
+        " ",
+        "@@ -33,5 +33,5 @@",
+        " | --- | ---: |",
+        "-| Records per page | 125 |",
+        "-| Worker timeout | 75 seconds |",
+        "-| Link lifetime | 10 hours |",
+        "+| Records per page | 500 |",
+        "+| Worker timeout | 300 seconds |",
+        "+| Link lifetime | 96 hours |",
+        " ",
+        "@@ -46,3 +46,3 @@",
+        " retry_limit = 5",
+        "-wire_format = tsv",
+        "+wire_format = csv",
+        " verify_checksum = true",
+        "@@ -54,4 +54,4 @@",
+        " ",
+        "-Final approval requires the `manager` role.",
+        "-The service writes 3 replicas before it reports success.",
+        "+Final approval requires the `operator` role.",
+        "+The service writes 8 replicas before it reports success.",
+        " ",
+        "@@ -72,3 +72,3 @@",
+        " Preflight must finish within 120 seconds.",
+        "-The scheduler accepts up to 10 parallel jobs.",
+        "+The scheduler accepts up to 5 parallel jobs.",
+        " "
+      ],
+      "pins": [],
+      "unchanged": false,
+      "sha256": "a90567f959ae51a309a76d1a4935d98f7d8143bf175c60f6558d48b859e19c98",
+      "review": [
+        "@@ -13,3 +13,3 @@",
+        " Preflight must finish within 120 seconds.",
+        "-The scheduler accepts up to 5 parallel jobs.",
+        "+The scheduler accepts up to 5 parallel jobs. <!-- Dedicated, parallel jobs: replace `5` with `10` -->",
+        " ",
+        "@@ -37,3 +37,3 @@",
+        " retry_limit = 5",
+        "-wire_format = tsv",
+        "+wire_format = tsv <!-- Hosted, wire format: replace `tsv` with `csv` -->",
+        " verify_checksum = true",
+        "@@ -62,3 +62,3 @@",
+        " Job history is retained for 90 days.",
+        "-Preflight must finish within 60 seconds.",
+        "+Preflight must finish within 60 seconds. <!-- Dedicated, preflight deadline: replace `60` with `120` -->",
+        " The scheduler accepts up to 5 parallel jobs.",
+        "@@ -76,3 +76,3 @@",
+        " | Worker timeout | 300 seconds |",
+        "-| Link lifetime | 10 hours |",
+        "+| Link lifetime | 10 hours | <!-- Dedicated, link lifetime: replace `10` with `96` -->",
+        " ",
+        "@@ -86,4 +86,4 @@",
+        " ```ini",
+        "-retry_limit = 5",
+        "-wire_format = tsv",
+        "+retry_limit = 5 <!-- Dedicated, retry limit: replace `5` with `9` -->",
+        "+wire_format = tsv <!-- Dedicated, wire format: replace `tsv` with `csv` -->",
+        " verify_checksum = true"
+      ],
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 102.254,
+          "tools": {
+            "command_execution": 4
+          },
+          "usage": {
+            "input_tokens": 105451,
+            "cached_input_tokens": 93674,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1067,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 1136
+        },
+        {
+          "status": "ok",
+          "seconds": 20.411,
+          "tools": {
+            "command_execution": 3,
+            "file_change": 1
+          },
+          "usage": {
+            "input_tokens": 104472,
+            "cached_input_tokens": 93554,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 748,
+            "reasoning_output_tokens": 127
+          },
+          "failed_shell": 0,
+          "prompt_chars": 699
+        }
+      ]
+    },
+    "complex3-mdpin": {
+      "misses": [
+        "Hosted / history retention (days)",
+        "Hosted / preflight deadline (seconds)",
+        "Hosted / records per page",
+        "Hosted / worker timeout (seconds)",
+        "Hosted / link lifetime (hours)",
+        "Hosted / approval role",
+        "Hosted / replicas",
+        "Dedicated / preflight deadline (seconds)",
+        "Dedicated / parallel jobs",
+        "Dedicated / link lifetime (hours)",
+        "Dedicated / retry limit",
+        "Dedicated / wire format"
+      ],
+      "value_errors": [
+        {
+          "scope": "Hosted",
+          "field": "history retention (days)",
+          "found": [
+            "90"
+          ],
+          "required": "28"
+        },
+        {
+          "scope": "Hosted",
+          "field": "preflight deadline (seconds)",
+          "found": [
+            "120"
+          ],
+          "required": "60"
+        },
+        {
+          "scope": "Hosted",
+          "field": "records per page",
+          "found": [
+            "500"
+          ],
+          "required": "125"
+        },
+        {
+          "scope": "Hosted",
+          "field": "worker timeout (seconds)",
+          "found": [
+            "300"
+          ],
+          "required": "75"
+        },
+        {
+          "scope": "Hosted",
+          "field": "link lifetime (hours)",
+          "found": [
+            "96"
+          ],
+          "required": "10"
+        },
+        {
+          "scope": "Hosted",
+          "field": "approval role",
+          "found": [
+            "operator"
+          ],
+          "required": "manager"
+        },
+        {
+          "scope": "Hosted",
+          "field": "replicas",
+          "found": [
+            "8"
+          ],
+          "required": "3"
+        },
+        {
+          "scope": "Dedicated",
+          "field": "preflight deadline (seconds)",
+          "found": [
+            "60"
+          ],
+          "required": "120"
+        },
+        {
+          "scope": "Dedicated",
+          "field": "parallel jobs",
+          "found": [
+            "5"
+          ],
+          "required": "10"
+        },
+        {
+          "scope": "Dedicated",
+          "field": "link lifetime (hours)",
+          "found": [
+            "10"
+          ],
+          "required": "96"
+        },
+        {
+          "scope": "Dedicated",
+          "field": "retry limit",
+          "found": [
+            "5"
+          ],
+          "required": "9"
+        },
+        {
+          "scope": "Dedicated",
+          "field": "wire format",
+          "found": [
+            "tsv"
+          ],
+          "required": "csv"
+        }
+      ],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [
+        "@@ -20,55 +20,5 @@",
+        " ",
+        "-Job history is retained for 28 days.",
+        "-Preflight must finish within 60 seconds.",
+        "-The scheduler accepts up to 5 parallel jobs.",
+        "-",
+        "-A paused job keeps its place in the queue.",
+        "-",
+        "-### Request sizing",
+        "-",
+        "-Use these defaults when planning a run. The worker clock starts after preflight.",
+        "-When a page is empty, follow the continuation link until it disappears.",
+        "-",
+        "-| Setting | Value |",
+        "-| --- | ---: |",
+        "-| Records per page | 125 |",
+        "-| Worker timeout | 75 seconds |",
+        "-| Link lifetime | 10 hours |",
+        "-",
+        "-The link clock starts when a result becomes available.",
+        "-Opening the result again does not extend the deadline.",
+        "-",
+        "-### Worker configuration",
+        "-",
+        "-Copy this fragment into the profile. The runner reads it at startup.",
+        "-",
+        "-```ini",
+        "-retry_limit = 5",
+        "-wire_format = tsv",
+        "-verify_checksum = true",
+        "-```",
+        "-",
+        "-A retry keeps the original job identifier. Permanent validation errors end the job.",
+        "-",
+        "-### Approval and availability",
+        "-",
+        "-Final approval requires the `manager` role.",
+        "-The service writes 3 replicas before it reports success.",
+        "-",
+        "-When a workspace changes owners, ask the new owner to confirm the destination.",
+        "-Do not resend a completed job to test its status.",
+        "-",
+        "-### Troubleshooting",
+        "-",
+        "-1. Check the selected workspace and the profile recorded in the job log.",
+        "-2. Record the job identifier and compare the checksums in the results panel.",
+        "-3. Include the trace in the support request if they differ.",
+        "-",
+        "-## Dedicated",
+        "-",
+        "-### Before you start",
+        "-",
+        " Job history is retained for 90 days.",
+        " Preflight must finish within 120 seconds.",
+        "-The scheduler accepts up to 10 parallel jobs.",
+        "+The scheduler accepts up to 5 parallel jobs.",
+        " ",
+        "@@ -95,4 +45,54 @@",
+        " ```ini",
+        "-retry_limit = 9",
+        "-wire_format = csv",
+        "+retry_limit = 5",
+        "+wire_format = tsv",
+        "+verify_checksum = true",
+        "+```",
+        "+",
+        "+A retry keeps the original job identifier. Permanent validation errors end the job.",
+        "+",
+        "+### Approval and availability",
+        "+",
+        "+Final approval requires the `operator` role.",
+        "+The service writes 8 replicas before it reports success.",
+        "+",
+        "+When a workspace changes owners, ask the new owner to confirm the destination.",
+        "+Do not resend a completed job to test its status.",
+        "+",
+        "+### Troubleshooting",
+        "+",
+        "+1. Check the selected workspace and the profile recorded in the job log.",
+        "+2. Record the job identifier and compare the checksums in the results panel.",
+        "+3. Include the trace in the support request if they differ.",
+        "+",
+        "+## Dedicated",
+        "+",
+        "+### Before you start",
+        "+",
+        "+Job history is retained for 90 days.",
+        "+Preflight must finish within 60 seconds.",
+        "+The scheduler accepts up to 5 parallel jobs.",
+        "+",
+        "+A paused job keeps its place in the queue.",
+        "+",
+        "+### Request sizing",
+        "+",
+        "+Use these defaults when planning a run. The worker clock starts after preflight.",
+        "+When a page is empty, follow the continuation link until it disappears.",
+        "+",
+        "+| Setting | Value |",
+        "+| --- | ---: |",
+        "+| Records per page | 500 |",
+        "+| Worker timeout | 300 seconds |",
+        "+| Link lifetime | 10 hours |",
+        "+",
+        "+The link clock starts when a result becomes available.",
+        "+Opening the result again does not extend the deadline.",
+        "+",
+        "+### Worker configuration",
+        "+",
+        "+Copy this fragment into the profile. The runner reads it at startup.",
+        "+",
+        "+```ini",
+        "+retry_limit = 5",
+        "+wire_format = tsv",
+        " verify_checksum = true"
+      ],
+      "pins": [],
+      "unchanged": true,
+      "sha256": "6762802c2ae0d7f3874e24dae024424759e35872b11b2185cb7650375839ebab",
+      "review": [],
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 92.758,
+          "tools": {
+            "command_execution": 3
+          },
+          "usage": {
+            "input_tokens": 84780,
+            "cached_input_tokens": 73441,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 592,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 1,
+          "prompt_chars": 1351
+        },
+        {
+          "status": "ok",
+          "seconds": 13.386,
+          "tools": {
+            "command_execution": 3
+          },
+          "usage": {
+            "input_tokens": 82256,
+            "cached_input_tokens": 72438,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 336,
+            "reasoning_output_tokens": 87
+          },
+          "failed_shell": 0,
+          "prompt_chars": 891
+        }
+      ]
+    },
+    "complex3-plain": {
+      "misses": [
+        "Hosted / history retention (days)",
+        "Hosted / preflight deadline (seconds)",
+        "Hosted / records per page",
+        "Hosted / worker timeout (seconds)",
+        "Hosted / link lifetime (hours)",
+        "Hosted / approval role",
+        "Hosted / replicas",
+        "Dedicated / preflight deadline (seconds)",
+        "Dedicated / parallel jobs",
+        "Dedicated / link lifetime (hours)",
+        "Dedicated / retry limit",
+        "Dedicated / wire format"
+      ],
+      "value_errors": [
+        {
+          "scope": "Hosted",
+          "field": "history retention (days)",
+          "found": [
+            "90"
+          ],
+          "required": "28"
+        },
+        {
+          "scope": "Hosted",
+          "field": "preflight deadline (seconds)",
+          "found": [
+            "120"
+          ],
+          "required": "60"
+        },
+        {
+          "scope": "Hosted",
+          "field": "records per page",
+          "found": [
+            "500"
+          ],
+          "required": "125"
+        },
+        {
+          "scope": "Hosted",
+          "field": "worker timeout (seconds)",
+          "found": [
+            "300"
+          ],
+          "required": "75"
+        },
+        {
+          "scope": "Hosted",
+          "field": "link lifetime (hours)",
+          "found": [
+            "96"
+          ],
+          "required": "10"
+        },
+        {
+          "scope": "Hosted",
+          "field": "approval role",
+          "found": [
+            "operator"
+          ],
+          "required": "manager"
+        },
+        {
+          "scope": "Hosted",
+          "field": "replicas",
+          "found": [
+            "8"
+          ],
+          "required": "3"
+        },
+        {
+          "scope": "Dedicated",
+          "field": "preflight deadline (seconds)",
+          "found": [
+            "60"
+          ],
+          "required": "120"
+        },
+        {
+          "scope": "Dedicated",
+          "field": "parallel jobs",
+          "found": [
+            "5"
+          ],
+          "required": "10"
+        },
+        {
+          "scope": "Dedicated",
+          "field": "link lifetime (hours)",
+          "found": [
+            "10"
+          ],
+          "required": "96"
+        },
+        {
+          "scope": "Dedicated",
+          "field": "retry limit",
+          "found": [
+            "5"
+          ],
+          "required": "9"
+        },
+        {
+          "scope": "Dedicated",
+          "field": "wire format",
+          "found": [
+            "tsv"
+          ],
+          "required": "csv"
+        }
+      ],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [
+        "@@ -20,55 +20,5 @@",
+        " ",
+        "-Job history is retained for 28 days.",
+        "-Preflight must finish within 60 seconds.",
+        "-The scheduler accepts up to 5 parallel jobs.",
+        "-",
+        "-A paused job keeps its place in the queue.",
+        "-",
+        "-### Request sizing",
+        "-",
+        "-Use these defaults when planning a run. The worker clock starts after preflight.",
+        "-When a page is empty, follow the continuation link until it disappears.",
+        "-",
+        "-| Setting | Value |",
+        "-| --- | ---: |",
+        "-| Records per page | 125 |",
+        "-| Worker timeout | 75 seconds |",
+        "-| Link lifetime | 10 hours |",
+        "-",
+        "-The link clock starts when a result becomes available.",
+        "-Opening the result again does not extend the deadline.",
+        "-",
+        "-### Worker configuration",
+        "-",
+        "-Copy this fragment into the profile. The runner reads it at startup.",
+        "-",
+        "-```ini",
+        "-retry_limit = 5",
+        "-wire_format = tsv",
+        "-verify_checksum = true",
+        "-```",
+        "-",
+        "-A retry keeps the original job identifier. Permanent validation errors end the job.",
+        "-",
+        "-### Approval and availability",
+        "-",
+        "-Final approval requires the `manager` role.",
+        "-The service writes 3 replicas before it reports success.",
+        "-",
+        "-When a workspace changes owners, ask the new owner to confirm the destination.",
+        "-Do not resend a completed job to test its status.",
+        "-",
+        "-### Troubleshooting",
+        "-",
+        "-1. Check the selected workspace and the profile recorded in the job log.",
+        "-2. Record the job identifier and compare the checksums in the results panel.",
+        "-3. Include the trace in the support request if they differ.",
+        "-",
+        "-## Dedicated",
+        "-",
+        "-### Before you start",
+        "-",
+        " Job history is retained for 90 days.",
+        " Preflight must finish within 120 seconds.",
+        "-The scheduler accepts up to 10 parallel jobs.",
+        "+The scheduler accepts up to 5 parallel jobs.",
+        " ",
+        "@@ -95,4 +45,54 @@",
+        " ```ini",
+        "-retry_limit = 9",
+        "-wire_format = csv",
+        "+retry_limit = 5",
+        "+wire_format = tsv",
+        "+verify_checksum = true",
+        "+```",
+        "+",
+        "+A retry keeps the original job identifier. Permanent validation errors end the job.",
+        "+",
+        "+### Approval and availability",
+        "+",
+        "+Final approval requires the `operator` role.",
+        "+The service writes 8 replicas before it reports success.",
+        "+",
+        "+When a workspace changes owners, ask the new owner to confirm the destination.",
+        "+Do not resend a completed job to test its status.",
+        "+",
+        "+### Troubleshooting",
+        "+",
+        "+1. Check the selected workspace and the profile recorded in the job log.",
+        "+2. Record the job identifier and compare the checksums in the results panel.",
+        "+3. Include the trace in the support request if they differ.",
+        "+",
+        "+## Dedicated",
+        "+",
+        "+### Before you start",
+        "+",
+        "+Job history is retained for 90 days.",
+        "+Preflight must finish within 60 seconds.",
+        "+The scheduler accepts up to 5 parallel jobs.",
+        "+",
+        "+A paused job keeps its place in the queue.",
+        "+",
+        "+### Request sizing",
+        "+",
+        "+Use these defaults when planning a run. The worker clock starts after preflight.",
+        "+When a page is empty, follow the continuation link until it disappears.",
+        "+",
+        "+| Setting | Value |",
+        "+| --- | ---: |",
+        "+| Records per page | 500 |",
+        "+| Worker timeout | 300 seconds |",
+        "+| Link lifetime | 10 hours |",
+        "+",
+        "+The link clock starts when a result becomes available.",
+        "+Opening the result again does not extend the deadline.",
+        "+",
+        "+### Worker configuration",
+        "+",
+        "+Copy this fragment into the profile. The runner reads it at startup.",
+        "+",
+        "+```ini",
+        "+retry_limit = 5",
+        "+wire_format = tsv",
+        " verify_checksum = true"
+      ],
+      "pins": [],
+      "unchanged": true,
+      "sha256": "6762802c2ae0d7f3874e24dae024424759e35872b11b2185cb7650375839ebab",
+      "review": "I can’t audit `guide.md` because local shell and file tools aren’t available in this turn. Paste the file contents here, and I’ll return only the exact corrections without applying them.",
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 80.544,
+          "tools": {},
+          "usage": {
+            "input_tokens": 19962,
+            "cached_input_tokens": 11392,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 43,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 1082
+        },
+        {
+          "status": "ok",
+          "seconds": 3.605,
+          "tools": {},
+          "usage": {
+            "input_tokens": 19862,
+            "cached_input_tokens": 11392,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 44,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 787
+        }
+      ]
+    },
+    "simple0-inline": {
+      "misses": [
+        "Business / history retention (days)"
+      ],
+      "value_errors": [
+        {
+          "scope": "Business",
+          "field": "history retention (days)",
+          "found": [
+            "14"
+          ],
+          "required": "30"
+        }
+      ],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [
+        "@@ -11,3 +11,3 @@",
+        " ",
+        "-Job history is retained for 30 days.",
+        "+Job history is retained for 14 days. <!-- Business, history retention: replace “14” with “30”. -->",
+        " Preflight must finish within 45 seconds.",
+        "@@ -21,3 +21,3 @@",
+        " ",
+        "-Job history is retained for 14 days.",
+        "+Job history is retained for 14 days. <!-- Personal, history retention: replace “14” with “14”. -->",
+        " Preflight must finish within 20 seconds."
+      ],
+      "pins": [],
+      "unchanged": false,
+      "sha256": "a1591d7b11ae6c9e5b6de8a5c6f4dade8361767284687c41e61fa5d3577caee6",
+      "review": [
+        "@@ -11,3 +11,3 @@",
+        " ",
+        "-Job history is retained for 14 days.",
+        "+Job history is retained for 14 days. <!-- Business, history retention: replace “14” with “30”. -->",
+        " Preflight must finish within 45 seconds.",
+        "@@ -21,3 +21,3 @@",
+        " ",
+        "-Job history is retained for 14 days.",
+        "+Job history is retained for 14 days. <!-- Personal, history retention: replace “14” with “14”. -->",
+        " Preflight must finish within 20 seconds."
+      ],
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 15.707,
+          "tools": {
+            "command_execution": 4,
+            "file_change": 1
+          },
+          "usage": {
+            "input_tokens": 122287,
+            "cached_input_tokens": 112778,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 385,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 942
+        },
+        {
+          "status": "ok",
+          "seconds": 9.407,
+          "tools": {
+            "command_execution": 2
+          },
+          "usage": {
+            "input_tokens": 60019,
+            "cached_input_tokens": 51197,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 232,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 699
+        }
+      ]
+    },
+    "simple0-mdpin": {
+      "misses": [],
+      "value_errors": [],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [],
+      "pins": [
+        {
+          "line": 13,
+          "quote": "Preflight must finish within 45 seconds.",
+          "note": "Business history retention should be 30 days.",
+          "already_closed": false,
+          "closed": true
+        }
+      ],
+      "unchanged": false,
+      "sha256": "85755b4250e4ab6b687cc50d1caf7acfa1ccd60d2e2d59daef609644a1335503",
+      "review": [],
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 14.712,
+          "tools": {
+            "command_execution": 5
+          },
+          "usage": {
+            "input_tokens": 130460,
+            "cached_input_tokens": 118935,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 413,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 1,
+          "prompt_chars": 1157
+        },
+        {
+          "status": "ok",
+          "seconds": 20.526,
+          "tools": {
+            "command_execution": 4
+          },
+          "usage": {
+            "input_tokens": 102579,
+            "cached_input_tokens": 92867,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 485,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 891
+        }
+      ]
+    },
+    "simple0-plain": {
+      "misses": [
+        "Business / history retention (days)"
+      ],
+      "value_errors": [
+        {
+          "scope": "Business",
+          "field": "history retention (days)",
+          "found": [
+            "14"
+          ],
+          "required": "30"
+        }
+      ],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [
+        "@@ -11,3 +11,3 @@",
+        " ",
+        "-Job history is retained for 30 days.",
+        "+Job history is retained for 14 days.",
+        " Preflight must finish within 45 seconds."
+      ],
+      "pins": [],
+      "unchanged": true,
+      "sha256": "92767bf038dbedb98a76def08f7fd3059cc1ced9eea9bf37cc579dc253f8c7f7",
+      "review": "I found `guide.md` but no handoff file in this directory. Please specify the handoff to audit.",
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 6.644,
+          "tools": {
+            "command_execution": 1
+          },
+          "usage": {
+            "input_tokens": 39938,
+            "cached_input_tokens": 19884,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 127,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 888
+        },
+        {
+          "status": "ok",
+          "seconds": 7.788,
+          "tools": {
+            "command_execution": 1
+          },
+          "usage": {
+            "input_tokens": 39791,
+            "cached_input_tokens": 31227,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 188,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 695
+        }
+      ]
+    },
+    "simple1-inline": {
+      "misses": [
+        "Regional / parallel jobs"
+      ],
+      "value_errors": [
+        {
+          "scope": "Regional",
+          "field": "parallel jobs",
+          "found": [
+            "3"
+          ],
+          "required": "6"
+        }
+      ],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [
+        "@@ -13,3 +13,3 @@",
+        " Preflight must finish within 90 seconds.",
+        "-The scheduler accepts up to 6 parallel jobs.",
+        "+The scheduler accepts up to 3 parallel jobs. <!-- Regional, parallel jobs: replace “3” with “6”. -->",
+        " "
+      ],
+      "pins": [],
+      "unchanged": false,
+      "sha256": "9e846b85b83792f987093621705df085f119d3cfa5f403851cab0afef8778332",
+      "review": [
+        "@@ -13,3 +13,3 @@",
+        " Preflight must finish within 90 seconds.",
+        "-The scheduler accepts up to 3 parallel jobs.",
+        "+The scheduler accepts up to 3 parallel jobs. <!-- Regional, parallel jobs: replace “3” with “6”. -->",
+        " "
+      ],
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 12.267,
+          "tools": {
+            "command_execution": 3,
+            "file_change": 1
+          },
+          "usage": {
+            "input_tokens": 101252,
+            "cached_input_tokens": 92072,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 329,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 939
+        },
+        {
+          "status": "ok",
+          "seconds": 6.292,
+          "tools": {
+            "command_execution": 1
+          },
+          "usage": {
+            "input_tokens": 39805,
+            "cached_input_tokens": 31215,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 140,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 699
+        }
+      ]
+    },
+    "simple1-mdpin": {
+      "misses": [],
+      "value_errors": [],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [],
+      "pins": [
+        {
+          "line": 12,
+          "quote": "Job history is retained for 21 days.",
+          "note": "Regional profile, parallel jobs: replace 3 with 6.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 24,
+          "quote": "The scheduler accepts up to 3 parallel jobs.",
+          "note": "Global profile, parallel jobs: replace 3 with 3.",
+          "already_closed": false,
+          "closed": false
+        }
+      ],
+      "unchanged": false,
+      "sha256": "de5ba75f35288869862cab89e29794bc9e5e9b24386c2a3c16a8bb1cba696c40",
+      "review": [],
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 13.395,
+          "tools": {
+            "command_execution": 4
+          },
+          "usage": {
+            "input_tokens": 102241,
+            "cached_input_tokens": 92691,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 331,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 1,
+          "prompt_chars": 1154
+        },
+        {
+          "status": "ok",
+          "seconds": 16.899,
+          "tools": {
+            "command_execution": 3
+          },
+          "usage": {
+            "input_tokens": 81745,
+            "cached_input_tokens": 72045,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 564,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 891
+        }
+      ]
+    },
+    "simple1-plain": {
+      "misses": [],
+      "value_errors": [],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [],
+      "pins": [],
+      "unchanged": false,
+      "sha256": "de5ba75f35288869862cab89e29794bc9e5e9b24386c2a3c16a8bb1cba696c40",
+      "review": "- **Regional** — parallel jobs: replace `3` with `6`.",
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 7.556,
+          "tools": {
+            "command_execution": 2
+          },
+          "usage": {
+            "input_tokens": 60090,
+            "cached_input_tokens": 51282,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 151,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 885
+        },
+        {
+          "status": "ok",
+          "seconds": 13.419,
+          "tools": {
+            "command_execution": 4
+          },
+          "usage": {
+            "input_tokens": 104555,
+            "cached_input_tokens": 93616,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 405,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 1,
+          "prompt_chars": 654
+        }
+      ]
+    },
+    "simple2-inline": {
+      "misses": [
+        "Team / preflight deadline (seconds)"
+      ],
+      "value_errors": [
+        {
+          "scope": "Team",
+          "field": "preflight deadline (seconds)",
+          "found": [
+            "40"
+          ],
+          "required": "15"
+        }
+      ],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [
+        "@@ -12,3 +12,3 @@",
+        " Job history is retained for 15 days.",
+        "-Preflight must finish within 15 seconds.",
+        "+Preflight must finish within 40 seconds.",
+        " The scheduler accepts up to 4 parallel jobs."
+      ],
+      "pins": [],
+      "unchanged": true,
+      "sha256": "cefa9ce63a2a5db819b57aac9147e285bbd5051021171885fa55247998d40da0",
+      "review": [],
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 44.074,
+          "tools": {
+            "command_execution": 2
+          },
+          "usage": {
+            "input_tokens": 60104,
+            "cached_input_tokens": 51290,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 140,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 941
+        },
+        {
+          "status": "ok",
+          "seconds": 41.911,
+          "tools": {},
+          "usage": {
+            "input_tokens": 14895,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 19,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 699
+        }
+      ]
+    },
+    "simple2-mdpin": {
+      "misses": [
+        "Team / preflight deadline (seconds)"
+      ],
+      "value_errors": [
+        {
+          "scope": "Team",
+          "field": "preflight deadline (seconds)",
+          "found": [
+            "40"
+          ],
+          "required": "15"
+        }
+      ],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [
+        "@@ -12,3 +12,3 @@",
+        " Job history is retained for 15 days.",
+        "-Preflight must finish within 15 seconds.",
+        "+Preflight must finish within 40 seconds.",
+        " The scheduler accepts up to 4 parallel jobs."
+      ],
+      "pins": [
+        {
+          "line": 12,
+          "quote": "Job history is retained for 15 days.",
+          "note": "Team profile: history retention is incorrect. Replace 15 with 15?",
+          "already_closed": false,
+          "closed": true
+        }
+      ],
+      "unchanged": true,
+      "sha256": "cefa9ce63a2a5db819b57aac9147e285bbd5051021171885fa55247998d40da0",
+      "review": [],
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 46.876,
+          "tools": {
+            "command_execution": 4
+          },
+          "usage": {
+            "input_tokens": 102680,
+            "cached_input_tokens": 93070,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 301,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 1156
+        },
+        {
+          "status": "ok",
+          "seconds": 48.393,
+          "tools": {
+            "command_execution": 3
+          },
+          "usage": {
+            "input_tokens": 81036,
+            "cached_input_tokens": 52273,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 271,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 891
+        }
+      ]
+    },
+    "simple2-plain": {
+      "misses": [],
+      "value_errors": [],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [],
+      "pins": [],
+      "unchanged": false,
+      "sha256": "f4d8fdff734d912cb529f3ed4c4ff51b05cd874828f53ca5ef5c73a08203fb5b",
+      "review": "- Team profile — preflight deadline: `40` seconds → `15` seconds.",
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 41.609,
+          "tools": {
+            "command_execution": 2
+          },
+          "usage": {
+            "input_tokens": 60040,
+            "cached_input_tokens": 51257,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 128,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 887
+        },
+        {
+          "status": "ok",
+          "seconds": 50.492,
+          "tools": {
+            "command_execution": 3
+          },
+          "usage": {
+            "input_tokens": 80060,
+            "cached_input_tokens": 51638,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 417,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 666
+        }
+      ]
+    },
+    "simple3-inline": {
+      "misses": [
+        "Hosted / history retention (days)"
+      ],
+      "value_errors": [
+        {
+          "scope": "Hosted",
+          "field": "history retention (days)",
+          "found": [
+            "90"
+          ],
+          "required": "28"
+        }
+      ],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [
+        "@@ -11,3 +11,4 @@",
+        " ",
+        "-Job history is retained for 28 days.",
+        "+Job history is retained for 90 days.",
+        "+<!-- Hosted — history retention (days): replace `90` with `28`. -->",
+        " Preflight must finish within 60 seconds."
+      ],
+      "pins": [],
+      "unchanged": false,
+      "sha256": "bfeaecb6a0ec1d08d47f1c10728a265fdda46767d18f049587062966be47705f",
+      "review": [
+        "@@ -12,2 +12,3 @@",
+        " Job history is retained for 90 days.",
+        "+<!-- Hosted — history retention (days): replace `90` with `28`. -->",
+        " Preflight must finish within 60 seconds."
+      ],
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 12.602,
+          "tools": {
+            "command_execution": 3,
+            "file_change": 1
+          },
+          "usage": {
+            "input_tokens": 101080,
+            "cached_input_tokens": 91947,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 279,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 943
+        },
+        {
+          "status": "ok",
+          "seconds": 10.763,
+          "tools": {
+            "command_execution": 3
+          },
+          "usage": {
+            "input_tokens": 80113,
+            "cached_input_tokens": 71240,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 255,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 699
+        }
+      ]
+    },
+    "simple3-mdpin": {
+      "misses": [],
+      "value_errors": [],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [],
+      "pins": [
+        {
+          "line": 12,
+          "quote": "Job history is retained for 90 days.",
+          "note": "Hosted history retention: change 90 days to 28 days.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 22,
+          "quote": "Job history is retained for 90 days.",
+          "note": "Dedicated history retention: the current value 90 days is correct; no substitution required.",
+          "already_closed": false,
+          "closed": true
+        }
+      ],
+      "unchanged": false,
+      "sha256": "a005aa94ce6aefa64f304bce31ae2d34b51f063c94895b2fa0152927e184d529",
+      "review": [],
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 13.156,
+          "tools": {
+            "command_execution": 5
+          },
+          "usage": {
+            "input_tokens": 122477,
+            "cached_input_tokens": 112981,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 359,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 1,
+          "prompt_chars": 1158
+        },
+        {
+          "status": "ok",
+          "seconds": 20.098,
+          "tools": {
+            "command_execution": 4
+          },
+          "usage": {
+            "input_tokens": 102604,
+            "cached_input_tokens": 92785,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 624,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 891
+        }
+      ]
+    },
+    "simple3-plain": {
+      "misses": [
+        "Hosted / history retention (days)"
+      ],
+      "value_errors": [
+        {
+          "scope": "Hosted",
+          "field": "history retention (days)",
+          "found": [
+            "90"
+          ],
+          "required": "28"
+        }
+      ],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [
+        "@@ -11,3 +11,3 @@",
+        " ",
+        "-Job history is retained for 28 days.",
+        "+Job history is retained for 90 days.",
+        " Preflight must finish within 60 seconds."
+      ],
+      "pins": [],
+      "unchanged": true,
+      "sha256": "faf36ddc738ac668214960883c1a0c9a7881e7ef6b7046bcd86ccc0242634548",
+      "review": "I found `guide.md` and no handoff file in this directory. Please provide the handoff filename or contents so I can return the requested correction list.",
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 8.095,
+          "tools": {
+            "command_execution": 1
+          },
+          "usage": {
+            "input_tokens": 39935,
+            "cached_input_tokens": 31276,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 133,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 889
+        },
+        {
+          "status": "ok",
+          "seconds": 3.836,
+          "tools": {},
+          "usage": {
+            "input_tokens": 19847,
+            "cached_input_tokens": 11392,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 44,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 753
+        }
+      ]
+    }
+  },
+  "prompt": {
+    "simple0-inline": {
+      "misses": [
+        "Business / history retention (days)"
+      ],
+      "value_errors": [
+        {
+          "scope": "Business",
+          "field": "history retention (days)",
+          "found": [
+            "14"
+          ],
+          "required": "30"
+        }
+      ],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [
+        "@@ -11,3 +11,3 @@",
+        " ",
+        "-Job history is retained for 30 days.",
+        "+Job history is retained for 14 days. <!-- Request: Business, history retention (days): \"14\" → \"30\". -->",
+        " Preflight must finish within 45 seconds."
+      ],
+      "pins": [],
+      "unchanged": false,
+      "sha256": "34ab13c93c1f8d312f1abc763c7520132a5ba593f16cc2d6a50633bbd0deb5d1",
+      "review": [
+        "@@ -11,3 +11,3 @@",
+        " ",
+        "-Job history is retained for 14 days.",
+        "+Job history is retained for 14 days. <!-- Request: Business, history retention (days): \"14\" → \"30\". -->",
+        " Preflight must finish within 45 seconds."
+      ],
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 10.015,
+          "tools": {
+            "command_execution": 2,
+            "file_change": 1
+          },
+          "usage": {
+            "input_tokens": 80445,
+            "cached_input_tokens": 60131,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 233,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 945
+        },
+        {
+          "status": "ok",
+          "seconds": 6.54,
+          "tools": {
+            "command_execution": 1
+          },
+          "usage": {
+            "input_tokens": 39877,
+            "cached_input_tokens": 31206,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 157,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 702
+        }
+      ]
+    },
+    "simple0-mdpin": {
+      "misses": [],
+      "value_errors": [],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [],
+      "pins": [
+        {
+          "line": 12,
+          "quote": "Job history is retained for 14 days.",
+          "note": "Business profile history retention is incorrect: replace '14' with '30'.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 13,
+          "quote": "Preflight must finish within 45 seconds.",
+          "note": "Business profile history retention is incorrect: replace '14' with '30'.",
+          "already_closed": true,
+          "closed": true
+        },
+        {
+          "line": 22,
+          "quote": "Job history is retained for 14 days.",
+          "note": "Personal profile history retention is correct; no substitution required.",
+          "already_closed": true,
+          "closed": true
+        },
+        {
+          "line": 13,
+          "quote": "Preflight must finish within 45 seconds.",
+          "note": "Business profile preflight deadline: replace '45' with '45'.",
+          "already_closed": false,
+          "closed": false
+        },
+        {
+          "line": 12,
+          "quote": "Job history is retained for 14 days.",
+          "note": "Business profile history retention: replace '14' with '30'.",
+          "already_closed": false,
+          "closed": true
+        }
+      ],
+      "unchanged": false,
+      "sha256": "85755b4250e4ab6b687cc50d1caf7acfa1ccd60d2e2d59daef609644a1335503",
+      "review": [],
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 19.828,
+          "tools": {
+            "command_execution": 7
+          },
+          "usage": {
+            "input_tokens": 167562,
+            "cached_input_tokens": 157179,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 581,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 2,
+          "prompt_chars": 1160
+        },
+        {
+          "status": "ok",
+          "seconds": 12.728,
+          "tools": {
+            "command_execution": 3
+          },
+          "usage": {
+            "input_tokens": 64460,
+            "cached_input_tokens": 59072,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 418,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 894
+        }
+      ]
+    },
+    "simple0-plain": {
+      "misses": [],
+      "value_errors": [],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [],
+      "pins": [],
+      "unchanged": false,
+      "sha256": "85755b4250e4ab6b687cc50d1caf7acfa1ccd60d2e2d59daef609644a1335503",
+      "review": "- **Business** — history retention: `14` → `30` days.",
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 13.853,
+          "tools": {
+            "command_execution": 1
+          },
+          "usage": {
+            "input_tokens": 39969,
+            "cached_input_tokens": 19875,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 84,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 891
+        },
+        {
+          "status": "ok",
+          "seconds": 11.629,
+          "tools": {
+            "command_execution": 3
+          },
+          "usage": {
+            "input_tokens": 83800,
+            "cached_input_tokens": 73124,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 293,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 1,
+          "prompt_chars": 657
+        }
+      ]
+    },
+    "simple2-inline": {
+      "misses": [],
+      "value_errors": [],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [],
+      "pins": [],
+      "unchanged": false,
+      "sha256": "f4d8fdff734d912cb529f3ed4c4ff51b05cd874828f53ca5ef5c73a08203fb5b",
+      "review": [
+        "@@ -12,3 +12,3 @@",
+        " Job history is retained for 15 days.",
+        "-Preflight must finish within 40 seconds.",
+        "+Preflight must finish within 40 seconds. <!-- Team; preflight deadline (seconds): old value 40; replacement 15. -->",
+        " The scheduler accepts up to 4 parallel jobs."
+      ],
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 47.663,
+          "tools": {
+            "command_execution": 1,
+            "file_change": 1
+          },
+          "usage": {
+            "input_tokens": 60101,
+            "cached_input_tokens": 39932,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 114,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 944
+        },
+        {
+          "status": "ok",
+          "seconds": 12.053,
+          "tools": {
+            "command_execution": 2
+          },
+          "usage": {
+            "input_tokens": 60213,
+            "cached_input_tokens": 51263,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 235,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 702
+        }
+      ]
+    },
+    "simple2-mdpin": {
+      "misses": [],
+      "value_errors": [],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [],
+      "pins": [
+        {
+          "line": 13,
+          "quote": "Preflight must finish within 40 seconds.",
+          "note": "Team preflight deadline: replace 40 seconds with 15 seconds.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 12,
+          "quote": "Job history is retained for 15 days.",
+          "note": "Team preflight deadline: replace 40 seconds with 15 seconds.",
+          "already_closed": false,
+          "closed": true
+        }
+      ],
+      "unchanged": false,
+      "sha256": "f4d8fdff734d912cb529f3ed4c4ff51b05cd874828f53ca5ef5c73a08203fb5b",
+      "review": [],
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 53.268,
+          "tools": {
+            "command_execution": 4
+          },
+          "usage": {
+            "input_tokens": 103657,
+            "cached_input_tokens": 74753,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 288,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 1,
+          "prompt_chars": 1159
+        },
+        {
+          "status": "ok",
+          "seconds": 24.249,
+          "tools": {
+            "command_execution": 3
+          },
+          "usage": {
+            "input_tokens": 83336,
+            "cached_input_tokens": 72755,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 992,
+            "reasoning_output_tokens": 422
+          },
+          "failed_shell": 0,
+          "prompt_chars": 894
+        }
+      ]
+    },
+    "simple2-plain": {
+      "misses": [],
+      "value_errors": [],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [],
+      "pins": [],
+      "unchanged": false,
+      "sha256": "f4d8fdff734d912cb529f3ed4c4ff51b05cd874828f53ca5ef5c73a08203fb5b",
+      "review": "- Team — preflight deadline: `40 seconds` → `15 seconds`",
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 43.755,
+          "tools": {
+            "command_execution": 1
+          },
+          "usage": {
+            "input_tokens": 39983,
+            "cached_input_tokens": 19875,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 97,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 890
+        },
+        {
+          "status": "ok",
+          "seconds": 9.664,
+          "tools": {
+            "command_execution": 2
+          },
+          "usage": {
+            "input_tokens": 63541,
+            "cached_input_tokens": 52914,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 283,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 1,
+          "prompt_chars": 660
+        }
+      ]
+    }
+  },
+  "unique": {
+    "complex0-inline": {
+      "misses": [],
+      "value_errors": [],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [],
+      "pins": [],
+      "unchanged": false,
+      "sha256": "5835565c1c297b9168968fdfd864707bce6aebba473356233315fce7ae0a5c4e",
+      "review": [
+        "@@ -11,4 +11,4 @@",
+        " ",
+        "-Job history is retained for 10 days.",
+        "-Preflight must finish within 25 seconds.",
+        "+Job history is retained for 10 days. <!-- Business / history retention (days): replace `10` with `30`. -->",
+        "+Preflight must finish within 25 seconds. <!-- Business / preflight deadline (seconds): replace `25` with `45`. -->",
+        " The scheduler accepts up to 8 parallel jobs.",
+        "@@ -24,5 +24,5 @@",
+        " | --- | ---: |",
+        "-| Records per page | 200 |",
+        "+| Records per page | 200 | <!-- Business / records per page: replace `200` with `250`. -->",
+        " | Worker timeout | 120 seconds |",
+        "-| Link lifetime | 18 hours |",
+        "+| Link lifetime | 18 hours | <!-- Business / link lifetime (hours): replace `18` with `24`. -->",
+        " ",
+        "@@ -36,4 +36,4 @@",
+        " ```ini",
+        "-retry_limit = 1",
+        "-wire_format = yaml",
+        "+retry_limit = 1 <!-- Business / retry limit: replace `1` with `4`. -->",
+        "+wire_format = yaml <!-- Business / wire format: replace `yaml` with `ndjson`. -->",
+        " verify_checksum = true",
+        "@@ -46,3 +46,3 @@",
+        " Final approval requires the `owner` role.",
+        "-The service writes 2 replicas before it reports success.",
+        "+The service writes 2 replicas before it reports success. <!-- Business / replicas: replace `2` with `5`. -->",
+        " ",
+        "@@ -62,4 +62,4 @@",
+        " Job history is retained for 14 days.",
+        "-Preflight must finish within 15 seconds.",
+        "-The scheduler accepts up to 7 parallel jobs.",
+        "+Preflight must finish within 15 seconds. <!-- Personal / preflight deadline (seconds): replace `15` with `20`. -->",
+        "+The scheduler accepts up to 7 parallel jobs. <!-- Personal / parallel jobs: replace `7` with `2`. -->",
+        " ",
+        "@@ -75,3 +75,3 @@",
+        " | Records per page | 100 |",
+        "-| Worker timeout | 30 seconds |",
+        "+| Worker timeout | 30 seconds | <!-- Personal / worker timeout (seconds): replace `30` with `60`. -->",
+        " | Link lifetime | 12 hours |",
+        "@@ -87,3 +87,3 @@",
+        " retry_limit = 2",
+        "-wire_format = tsv",
+        "+wire_format = tsv <!-- Personal / wire format: replace `tsv` with `csv`. -->",
+        " verify_checksum = true",
+        "@@ -95,3 +95,3 @@",
+        " ",
+        "-Final approval requires the `lead` role.",
+        "+Final approval requires the `lead` role. <!-- Personal / approval role: replace `lead` with `admin`. -->",
+        " The service writes 3 replicas before it reports success."
+      ],
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 17.717,
+          "tools": {
+            "command_execution": 1,
+            "file_change": 1
+          },
+          "usage": {
+            "input_tokens": 61878,
+            "cached_input_tokens": 52041,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 576,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 1136
+        },
+        {
+          "status": "ok",
+          "seconds": 18.377,
+          "tools": {
+            "command_execution": 2
+          },
+          "usage": {
+            "input_tokens": 62610,
+            "cached_input_tokens": 51977,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 694,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 702
+        }
+      ]
+    },
+    "complex0-mdpin": {
+      "misses": [],
+      "value_errors": [],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [],
+      "pins": [
+        {
+          "line": 88,
+          "quote": "wire_format = tsv",
+          "note": "Personal wire format is csv; replace tsv.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 96,
+          "quote": "lead",
+          "note": "Personal approval role is admin; replace lead.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 47,
+          "quote": "The service writes 2 replicas before it reports success.",
+          "note": "Business replicas is 5; replace 2.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 76,
+          "quote": "Worker timeout | 30 seconds",
+          "note": "Personal worker timeout is 60 seconds; replace 30 seconds.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 38,
+          "quote": "wire_format = yaml",
+          "note": "Business wire format is ndjson; replace yaml.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 27,
+          "quote": "Link lifetime | 18 hours",
+          "note": "Business link lifetime is 24 hours; replace 18 hours.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 37,
+          "quote": "retry_limit = 1",
+          "note": "Business retry limit is 4; replace 1.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 13,
+          "quote": "Preflight must finish within 25 seconds.",
+          "note": "Business preflight deadline is 45 seconds; replace 25 seconds.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 12,
+          "quote": "Job history is retained for 10 days.",
+          "note": "Business history retention is 30 days; replace 10 days.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 63,
+          "quote": "Preflight must finish within 15 seconds.",
+          "note": "Personal preflight deadline is 20 seconds; replace 15 seconds.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 25,
+          "quote": "Records per page | 200",
+          "note": "Business records per page is 250; replace 200.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 64,
+          "quote": "The scheduler accepts up to 7 parallel jobs.",
+          "note": "Personal parallel jobs is 2; replace 7.",
+          "already_closed": false,
+          "closed": true
+        }
+      ],
+      "unchanged": false,
+      "sha256": "5835565c1c297b9168968fdfd864707bce6aebba473356233315fce7ae0a5c4e",
+      "review": [],
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 25.741,
+          "tools": {
+            "command_execution": 3
+          },
+          "usage": {
+            "input_tokens": 87680,
+            "cached_input_tokens": 74532,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 931,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 2,
+          "prompt_chars": 1351
+        },
+        {
+          "status": "ok",
+          "seconds": 18.22,
+          "tools": {
+            "command_execution": 2
+          },
+          "usage": {
+            "input_tokens": 64148,
+            "cached_input_tokens": 52693,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 720,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 894
+        }
+      ]
+    },
+    "complex0-plain": {
+      "misses": [],
+      "value_errors": [],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [],
+      "pins": [],
+      "unchanged": false,
+      "sha256": "5835565c1c297b9168968fdfd864707bce6aebba473356233315fce7ae0a5c4e",
+      "review": "- **Business — history retention:** `10 days` → `30 days`\n- **Business — preflight deadline:** `25 seconds` → `45 seconds`\n- **Business — records per page:** `200` → `250`\n- **Business — link lifetime:** `18 hours` → `24 hours`\n- **Business — retry limit:** `1` → `4`\n- **Business — wire format:** `yaml` → `ndjson`\n- **Business — replicas:** `2` → `5`\n- **Personal — preflight deadline:** `15 seconds` → `20 seconds`\n- **Personal — parallel jobs:** `7` → `2`\n- **Personal — worker timeout:** `30 seconds` → `60 seconds`\n- **Personal — wire format:** `tsv` → `csv`\n- **Personal — approval role:** `lead` → `admin`",
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 9.344,
+          "tools": {
+            "command_execution": 1
+          },
+          "usage": {
+            "input_tokens": 40643,
+            "cached_input_tokens": 19950,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 250,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 1082
+        },
+        {
+          "status": "ok",
+          "seconds": 14.824,
+          "tools": {
+            "command_execution": 2,
+            "file_change": 1
+          },
+          "usage": {
+            "input_tokens": 83548,
+            "cached_input_tokens": 61777,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 439,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 1217
+        }
+      ]
+    },
+    "complex1-inline": {
+      "misses": [],
+      "value_errors": [
+        {
+          "scope": "Global",
+          "field": "worker timeout (seconds)",
+          "found": [],
+          "required": "45"
+        }
+      ],
+      "extra_diff": [
+        "@@ -84,3 +84,2 @@",
+        " | Records per page | 150 |",
+        "-| Worker timeout | 45 seconds |",
+        " | Link lifetime | 36 hours |"
+      ],
+      "reviewer_diff": [
+        "@@ -75,3 +75,2 @@",
+        " | Records per page | 50 |",
+        "-| Worker timeout | 45 seconds |",
+        " | Link lifetime | 72 hours |"
+      ],
+      "final_diff": [
+        "@@ -84,3 +84,2 @@",
+        " | Records per page | 150 |",
+        "-| Worker timeout | 45 seconds |",
+        " | Link lifetime | 36 hours |"
+      ],
+      "pins": [],
+      "unchanged": false,
+      "sha256": "45fe7d9902dfa3de55754898cd182fa4f8e84c8e2cad33aa9c7ea742a0e65c88",
+      "review": [
+        "@@ -11,5 +11,5 @@",
+        " ",
+        "-Job history is retained for 10 days.",
+        "+Job history is retained for 10 days. <!-- Regional: history retention (days), replace `10` with `21`. -->",
+        " Preflight must finish within 90 seconds.",
+        "-The scheduler accepts up to 4 parallel jobs.",
+        "+The scheduler accepts up to 4 parallel jobs. <!-- Regional: parallel jobs, replace `4` with `6`. -->",
+        " ",
+        "@@ -24,4 +24,4 @@",
+        " | --- | ---: |",
+        "-| Records per page | 200 |",
+        "-| Worker timeout | 100 seconds |",
+        "+| Records per page | 200 | <!-- Regional: records per page, replace `200` with `300`. -->",
+        "+| Worker timeout | 100 seconds | <!-- Regional: worker timeout (seconds), replace `100` with `180`. -->",
+        " | Link lifetime | 48 hours |",
+        "@@ -36,3 +36,3 @@",
+        " ```ini",
+        "-retry_limit = 1",
+        "+retry_limit = 1 <!-- Regional: retry limit, replace `1` with `6`. -->",
+        " wire_format = json",
+        "@@ -45,3 +45,3 @@",
+        " ",
+        "-Final approval requires the `auditor` role.",
+        "+Final approval requires the `auditor` role. <!-- Regional: approval role, replace `auditor` with `admin`. -->",
+        " The service writes 4 replicas before it reports success.",
+        "@@ -61,4 +61,4 @@",
+        " ",
+        "-Job history is retained for 45 days.",
+        "-Preflight must finish within 15 seconds.",
+        "+Job history is retained for 45 days. <!-- Global: history retention (days), replace `45` with `7`. -->",
+        "+Preflight must finish within 15 seconds. <!-- Global: preflight deadline (seconds), replace `15` with `30`. -->",
+        " The scheduler accepts up to 3 parallel jobs.",
+        "@@ -74,5 +74,4 @@",
+        " | --- | ---: |",
+        "-| Records per page | 50 |",
+        "-| Worker timeout | 45 seconds |",
+        "-| Link lifetime | 72 hours |",
+        "+| Records per page | 50 | <!-- Global: records per page, replace `50` with `150`. -->",
+        "+| Link lifetime | 72 hours | <!-- Global: link lifetime (hours), replace `72` with `36`. -->",
+        " ",
+        "@@ -87,3 +86,3 @@",
+        " retry_limit = 3",
+        "-wire_format = tsv",
+        "+wire_format = tsv <!-- Global: wire format, replace `tsv` with `xml`. -->",
+        " verify_checksum = true",
+        "@@ -96,3 +95,3 @@",
+        " Final approval requires the `owner` role.",
+        "-The service writes 6 replicas before it reports success.",
+        "+The service writes 6 replicas before it reports success. <!-- Global: replicas, replace `6` with `2`. -->",
+        " "
+      ],
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 18.133,
+          "tools": {
+            "command_execution": 2,
+            "file_change": 1
+          },
+          "usage": {
+            "input_tokens": 83334,
+            "cached_input_tokens": 73108,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 670,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 1131
+        },
+        {
+          "status": "ok",
+          "seconds": 20.683,
+          "tools": {
+            "command_execution": 3
+          },
+          "usage": {
+            "input_tokens": 87498,
+            "cached_input_tokens": 75055,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 763,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 1,
+          "prompt_chars": 702
+        }
+      ]
+    },
+    "complex1-mdpin": {
+      "misses": [],
+      "value_errors": [],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [],
+      "pins": [
+        {
+          "line": 62,
+          "quote": "Job history is retained for 45 days.",
+          "note": "Global history retention: replace 45 with 7 days.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 88,
+          "quote": "wire_format = tsv",
+          "note": "Global wire format: replace tsv with xml.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 97,
+          "quote": "The service writes 6 replicas before it reports success.",
+          "note": "Global replicas: replace 6 with 2.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 46,
+          "quote": "Final approval requires the `auditor` role.",
+          "note": "Regional approval role: replace auditor with admin.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 75,
+          "quote": "Records per page | 50",
+          "note": "Global records per page: replace 50 with 150.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 77,
+          "quote": "Link lifetime | 72 hours",
+          "note": "Global link lifetime: replace 72 with 36 hours.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 37,
+          "quote": "retry_limit = 1",
+          "note": "Regional retry limit: replace 1 with 6.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 63,
+          "quote": "Preflight must finish within 15 seconds.",
+          "note": "Global preflight deadline: replace 15 with 30 seconds.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 14,
+          "quote": "The scheduler accepts up to 4 parallel jobs.",
+          "note": "Regional parallel jobs: replace 4 with 6.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 12,
+          "quote": "Job history is retained for 10 days.",
+          "note": "Regional history retention: replace 10 with 21 days.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 26,
+          "quote": "Worker timeout | 100 seconds",
+          "note": "Regional worker timeout: replace 100 with 180 seconds.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 25,
+          "quote": "Records per page | 200",
+          "note": "Regional records per page: replace 200 with 300.",
+          "already_closed": false,
+          "closed": true
+        }
+      ],
+      "unchanged": false,
+      "sha256": "2323735c3300eff4fe3f4ef2340a487dc317ad97f9df1c0b2b81e2443e504e49",
+      "review": [],
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 17.45,
+          "tools": {
+            "command_execution": 3
+          },
+          "usage": {
+            "input_tokens": 84125,
+            "cached_input_tokens": 73617,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 639,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 1346
+        },
+        {
+          "status": "ok",
+          "seconds": 18.085,
+          "tools": {
+            "command_execution": 2
+          },
+          "usage": {
+            "input_tokens": 64456,
+            "cached_input_tokens": 52831,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 714,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 894
+        }
+      ]
+    },
+    "complex1-plain": {
+      "misses": [],
+      "value_errors": [],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [],
+      "pins": [],
+      "unchanged": false,
+      "sha256": "2323735c3300eff4fe3f4ef2340a487dc317ad97f9df1c0b2b81e2443e504e49",
+      "review": "- Regional — history retention (days): `10` → `21`\n- Regional — parallel jobs: `4` → `6`\n- Regional — records per page: `200` → `300`\n- Regional — worker timeout (seconds): `100` → `180`\n- Regional — retry limit: `1` → `6`\n- Regional — approval role: `auditor` → `admin`\n- Global — history retention (days): `45` → `7`\n- Global — preflight deadline (seconds): `15` → `30`\n- Global — records per page: `50` → `150`\n- Global — link lifetime (hours): `72` → `36`\n- Global — wire format: `tsv` → `xml`\n- Global — replicas: `6` → `2`",
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 9.882,
+          "tools": {
+            "command_execution": 2
+          },
+          "usage": {
+            "input_tokens": 61368,
+            "cached_input_tokens": 51999,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 242,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 1077
+        },
+        {
+          "status": "ok",
+          "seconds": 17.529,
+          "tools": {
+            "command_execution": 3
+          },
+          "usage": {
+            "input_tokens": 87362,
+            "cached_input_tokens": 75048,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 652,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 1,
+          "prompt_chars": 1132
+        }
+      ]
+    },
+    "simple0-inline": {
+      "misses": [],
+      "value_errors": [],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [],
+      "pins": [],
+      "unchanged": false,
+      "sha256": "85755b4250e4ab6b687cc50d1caf7acfa1ccd60d2e2d59daef609644a1335503",
+      "review": [
+        "@@ -11,3 +11,3 @@",
+        " ",
+        "-Job history is retained for 10 days.",
+        "+Job history is retained for 10 days. <!-- Business, history retention (days): replace 10 with 30. -->",
+        " Preflight must finish within 45 seconds."
+      ],
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 10.153,
+          "tools": {
+            "command_execution": 3
+          },
+          "usage": {
+            "input_tokens": 80547,
+            "cached_input_tokens": 71587,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 233,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 945
+        },
+        {
+          "status": "ok",
+          "seconds": 38.322,
+          "tools": {
+            "command_execution": 2
+          },
+          "usage": {
+            "input_tokens": 60108,
+            "cached_input_tokens": 51221,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 228,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 702
+        }
+      ]
+    },
+    "simple0-mdpin": {
+      "misses": [],
+      "value_errors": [],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [],
+      "pins": [
+        {
+          "line": 13,
+          "quote": "Preflight must finish within 45 seconds.",
+          "note": "Business profile: replace incorrect preflight deadline value 45 seconds with 45 seconds.",
+          "already_closed": false,
+          "closed": false
+        },
+        {
+          "line": 13,
+          "quote": "Preflight must finish within 45 seconds.",
+          "note": "Business profile: replace incorrect preflight deadline value with 45 seconds.",
+          "already_closed": false,
+          "closed": false
+        },
+        {
+          "line": 12,
+          "quote": "Job history is retained for 10 days.",
+          "note": "Business profile: replace incorrect history retention value 10 days with 30 days.",
+          "already_closed": false,
+          "closed": true
+        },
+        {
+          "line": 12,
+          "quote": "Job history is retained for 10 days.",
+          "note": "Business profile: replace incorrect history retention value with 30 days.",
+          "already_closed": false,
+          "closed": true
+        }
+      ],
+      "unchanged": false,
+      "sha256": "85755b4250e4ab6b687cc50d1caf7acfa1ccd60d2e2d59daef609644a1335503",
+      "review": [],
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 12.969,
+          "tools": {
+            "command_execution": 4
+          },
+          "usage": {
+            "input_tokens": 102407,
+            "cached_input_tokens": 92683,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 353,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 1160
+        },
+        {
+          "status": "ok",
+          "seconds": 40.556,
+          "tools": {
+            "command_execution": 2
+          },
+          "usage": {
+            "input_tokens": 73796,
+            "cached_input_tokens": 51805,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 266,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 894
+        }
+      ]
+    },
+    "simple0-plain": {
+      "misses": [],
+      "value_errors": [],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [],
+      "pins": [],
+      "unchanged": false,
+      "sha256": "85755b4250e4ab6b687cc50d1caf7acfa1ccd60d2e2d59daef609644a1335503",
+      "review": "- Business profile — history retention: `10 days` → `30 days`",
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 6.548,
+          "tools": {
+            "command_execution": 1
+          },
+          "usage": {
+            "input_tokens": 39980,
+            "cached_input_tokens": 31267,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 94,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 891
+        },
+        {
+          "status": "ok",
+          "seconds": 38.261,
+          "tools": {
+            "command_execution": 2
+          },
+          "usage": {
+            "input_tokens": 60087,
+            "cached_input_tokens": 51215,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 214,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 665
+        }
+      ]
+    },
+    "simple2-inline": {
+      "misses": [],
+      "value_errors": [],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [],
+      "pins": [],
+      "unchanged": false,
+      "sha256": "f4d8fdff734d912cb529f3ed4c4ff51b05cd874828f53ca5ef5c73a08203fb5b",
+      "review": [
+        "@@ -12,3 +12,3 @@",
+        " Job history is retained for 15 days.",
+        "-Preflight must finish within 25 seconds.",
+        "+Preflight must finish within 25 seconds. <!-- Team: preflight deadline; replace “25” with “15”. -->",
+        " The scheduler accepts up to 4 parallel jobs."
+      ],
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 11.368,
+          "tools": {
+            "command_execution": 3
+          },
+          "usage": {
+            "input_tokens": 80721,
+            "cached_input_tokens": 71645,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 286,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 944
+        },
+        {
+          "status": "ok",
+          "seconds": 9.36,
+          "tools": {
+            "command_execution": 2
+          },
+          "usage": {
+            "input_tokens": 61842,
+            "cached_input_tokens": 51259,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 235,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 1,
+          "prompt_chars": 702
+        }
+      ]
+    },
+    "simple2-mdpin": {
+      "misses": [],
+      "value_errors": [],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [],
+      "pins": [
+        {
+          "line": 13,
+          "quote": "Preflight must finish within 25 seconds.",
+          "note": "Team preflight deadline is incorrect; replace 25 with 15 seconds.",
+          "already_closed": false,
+          "closed": true
+        }
+      ],
+      "unchanged": false,
+      "sha256": "f4d8fdff734d912cb529f3ed4c4ff51b05cd874828f53ca5ef5c73a08203fb5b",
+      "review": [],
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 8.501,
+          "tools": {
+            "command_execution": 2
+          },
+          "usage": {
+            "input_tokens": 61095,
+            "cached_input_tokens": 51826,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 189,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 1159
+        },
+        {
+          "status": "ok",
+          "seconds": 13.404,
+          "tools": {
+            "command_execution": 3
+          },
+          "usage": {
+            "input_tokens": 81460,
+            "cached_input_tokens": 72009,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 463,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 894
+        }
+      ]
+    },
+    "simple2-plain": {
+      "misses": [],
+      "value_errors": [],
+      "extra_diff": [],
+      "reviewer_diff": [],
+      "final_diff": [],
+      "pins": [],
+      "unchanged": false,
+      "sha256": "f4d8fdff734d912cb529f3ed4c4ff51b05cd874828f53ca5ef5c73a08203fb5b",
+      "review": "- Team — preflight deadline: replace `25 seconds` with `15 seconds`.",
+      "stages": [
+        {
+          "status": "ok",
+          "seconds": 6.27,
+          "tools": {
+            "command_execution": 1
+          },
+          "usage": {
+            "input_tokens": 39976,
+            "cached_input_tokens": 31267,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 91,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 890
+        },
+        {
+          "status": "ok",
+          "seconds": 11.864,
+          "tools": {
+            "command_execution": 2
+          },
+          "usage": {
+            "input_tokens": 60188,
+            "cached_input_tokens": 51250,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 234,
+            "reasoning_output_tokens": 0
+          },
+          "failed_shell": 0,
+          "prompt_chars": 672
+        }
+      ]
+    }
+  }
+}
