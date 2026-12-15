@@ -12,3 +12,5 @@ Freeze the cases, prompts and evaluation rules before running the agents. The go
 ## Supplemental check
 
 After the first simple run, one reviewer looked for a nonexistent handoff file and another struggled with a duplicate quote. Retain that run. Use fresh agents for all three methods on four additional matched guides, two per difficulty. Change the common opening to tell the agent to read the guide and say that all instructions are in the message. Choose unique incorrect passages for each target. Use the same scoring and roles. Report these 12 handoffs separately since both the prompt and the values change. This tests sensitivity to the combination and cannot isolate either cause.
+
+After two simple plain reviewers asked for a handoff file, add an intermediate prompt-only check. Run the two simple guides selected for the supplement (Arcade and Cedar) with the original repeated text and the clarified opening, using all three methods again. This adds six handoffs. Keep these results separate to distinguish prompt sensitivity from quote uniqueness. Stop after the original and two supplemental sets.

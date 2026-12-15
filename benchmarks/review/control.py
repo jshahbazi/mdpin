@@ -1,4 +1,6 @@
 """Sensitivity check planned after the first simple handoff. See protocol.md."""
+import sys
+
 from cases import FIELDS, fixture
 import run
 
@@ -23,8 +25,12 @@ def unique_fixture(index, level):
 
 
 if __name__ == "__main__":
-    run.fixture = unique_fixture
-    run.ORDER = ["complex1", "simple0", "simple2", "complex0"]
+    if "--prompt-only" in sys.argv:
+        sys.argv.remove("--prompt-only")
+        run.ORDER = ["simple0", "simple2"]
+    else:
+        run.fixture = unique_fixture
+        run.ORDER = ["complex1", "simple0", "simple2", "complex0"]
     run.COMMON = run.COMMON.replace("Work only in this directory, on guide.md and the specified handoff.",
                                    "Read guide.md in this directory. All instructions are in this message.")
     run.main()
