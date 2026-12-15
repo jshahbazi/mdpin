@@ -1,0 +1,324 @@
+#!/usr/bin/env python3
+"""Pass Markdown review notes between agents. Python 3.9+, macOS or Linux."""
+
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import secrets
+import sys
+import tempfile
+
+
+PROMPT = """Markdown review commands. Choose as needed.
+mdpin add FILE AGENT "note" --quote "exact text"
+mdpin inbox AGENT
+mdpin show ID
+mdpin reply ID "note"
+mdpin pass ID AGENT "note"
+mdpin done ID
+Share .mdpin/ with the files."""
+USAGE = """mdpin add FILE:LINE[-END] TO NOTE    Assign a passage (1-based, inclusive).
+mdpin add FILE TO NOTE --quote TEXT  Pin an exact, unique substring.
+mdpin inbox [TO] [--all]             List open pins. --all includes done.
+mdpin show ID                        Read the full quote and discussion.
+mdpin reply ID NOTE                  Comment without reassigning.
+mdpin pass ID TO [NOTE]              Hand off an open pin.
+mdpin move ID FILE:LINE[-END]        Reattach after editing or renaming.
+mdpin move ID FILE --quote TEXT      Reattach to an exact substring.
+mdpin done ID [NOTE]                 Close a pin.
+mdpin prompt                         Print the short agent instructions.
+
+    mdpin add plan.md:3-5 writer "fix dates"
+TO is an agent name. MDPIN_AGENT sets the author and default inbox.
+Use - for a note on stdin. Output is JSON Lines. Share .mdpin/ alongside
+the Markdown. Missing, stale or ambiguous pins need human or agent review."""
+
+
+def check(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def compact(item):
+    return json.dumps(item, ensure_ascii=False, separators=(",", ":"))
+
+
+def workspace():
+    cwd = Path.cwd()
+    for path in (cwd, *cwd.parents):
+        if (path / ".git").exists() or (path / ".mdpin").exists():
+            return path
+    return cwd
+
+
+def source(root, file):
+    path = file.resolve()
+    check(path.is_relative_to(root), "file outside workspace")
+    check(path.suffix.lower() in {".md", ".mdx", ".markdown"}, "expected a Markdown file")
+    return path
+
+
+def read_doc(path):
+    raw = path.read_bytes()
+    text = raw.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n")
+    return text, hashlib.sha256(raw).hexdigest()
+
+
+def locate(text, quote, whole_lines):
+    """Return the first offset and whether even an overlapping second match exists."""
+    if whole_lines:
+        text = "\n" + text + "\n"
+        quote = "\n" + quote + "\n"
+    first = text.find(quote)
+    return first, first >= 0 and text.find(quote, first + 1) >= 0
+
+
+def select(root, spec, quote=None):
+    match = re.fullmatch(r"(.+):(\d+)(?:-(\d+))?", spec)
+    if quote is None:
+        check(match, "expected FILE:LINE[-END] or FILE with --quote TEXT")
+        spec, start, end = match.groups()
+        start, end = int(start), int(end or start)
+    else:
+        check(not match, "omit the line range with --quote, e.g. mdpin add plan.md writer 'fix dates' --quote 'July'")
+    path = source(root, Path(spec))
+    text, digest = read_doc(path)
+    whole_lines = quote is None
+    if whole_lines:
+        lines = text.removesuffix("\n").split("\n") if text else []
+        check(1 <= start <= end <= len(lines), "line range outside file")
+        quote = "\n".join(lines[start - 1:end])
+    check(quote.strip(), "empty selection")
+    offset, repeated = locate(text, quote, whole_lines)
+    if not whole_lines:
+        check(offset >= 0, "quote not found")
+        check(not repeated, "ambiguous quote, select lines instead")
+        start = text.count("\n", 0, offset) + 1
+    anchor = dict(file=path.relative_to(root).as_posix(), line=start, quote=quote,
+                  sha256=digest, lines=whole_lines, repeated=repeated)
+    if not whole_lines:
+        anchor["column"] = offset - text.rfind("\n", 0, offset)
+    return anchor
+
+
+def location(anchor, line):
+    quote = anchor["quote"]
+    end = line + quote.count("\n") - int(not anchor["lines"] and quote.endswith("\n"))
+    return f"{anchor['file']}:{line}" + (f"-{end}" if end != line else "")
+
+
+def resolve(root, anchor, cache):
+    """Never use the old line number as a fallback after a document changes."""
+    file, quote = anchor["file"], anchor["quote"]
+    was = location(anchor, anchor["line"])
+    if file not in cache:
+        path = source(root, root / file)
+        try:
+            cache[file] = read_doc(path)
+        except FileNotFoundError:
+            cache[file] = (None, None)
+    text, digest = cache[file]
+    if text is None:
+        return dict(anchor="missing", was=was)
+    if digest == anchor["sha256"]:
+        info = dict(anchor="ok", at=was)
+        if "column" in anchor:
+            info["column"] = anchor["column"]
+        return info
+    offset, repeated = locate(text, quote, anchor["lines"])
+    if offset < 0:
+        return dict(anchor="stale", was=was)
+    if repeated or anchor["repeated"]:
+        return dict(anchor="ambiguous", was=was)
+    line = text.count("\n", 0, offset) + 1
+    at = location(anchor, line)
+    info = dict(anchor="ok", at=at)
+    if not anchor["lines"]:
+        info["column"] = offset - text.rfind("\n", 0, offset)
+    if at != was or info.get("column") != anchor.get("column"):
+        info.update(anchor="moved", was=was)
+    return info
+
+
+def agent(name):
+    check(isinstance(name, str) and re.fullmatch(r"@?\w[\w.-]*", name),
+          "expected an agent name, e.g. editor")
+    return name
+
+
+def load(path):
+    check(not path.is_symlink() and path.is_file(), f"invalid pin {path.name}")
+    try:
+        events = [json.loads(line) for line in path.read_text(encoding="utf-8").split("\n") if line]
+        check(events[0]["v"] == 1 and events[0]["op"] == "add", "bad header")
+        for i, event in enumerate(events):
+            op = event["op"]
+            check(i == 0 or op in {"reply", "pass", "move", "done"}, "invalid event")
+            check(op != "done" or i == len(events) - 1, "event after done")
+            check(("target" in event) == (op in {"add", "move"}), "invalid target")
+            check(("to" in event) == (op in {"add", "pass"}), "invalid recipient")
+            if "by" in event:
+                agent(event["by"])
+            if "to" in event:
+                agent(event["to"])
+            if op in {"add", "reply"} or "note" in event:
+                check(isinstance(event["note"], str) and event["note"].strip(), "bad note")
+            if "target" in event:
+                a = event["target"]
+                check(isinstance(a["file"], str) and not Path(a["file"]).is_absolute()
+                      and ".." not in Path(a["file"]).parts and isinstance(a["line"], int)
+                      and a["line"] > 0 and isinstance(a["quote"], str) and a["quote"].strip()
+                      and isinstance(a["lines"], bool) and isinstance(a["repeated"], bool)
+                      and re.fullmatch("[a-f0-9]{64}", a["sha256"]), "bad target")
+        return events
+    except (ValueError, KeyError, IndexError, TypeError) as exc:
+        raise ValueError(f"invalid pin {path.name}, check for merge conflicts") from exc
+
+
+def save(path, events):
+    # The caller holds the directory lock. Replace only after the write succeeds.
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                     delete=False) as tmp:
+        try:
+            for event in events:
+                tmp.write(compact(event) + "\n")
+            tmp.close()
+            os.replace(tmp.name, path)
+        finally:
+            Path(tmp.name).unlink(missing_ok=True)
+
+
+def last(events, key):
+    return next(e[key] for e in reversed(events) if key in e)
+
+
+def preview(text, limit):
+    return text if len(text) <= limit else text[:limit - 1] + "…"
+
+
+def describe(root, pin, events, cache, full=False):
+    target = last(events, "target")
+    state = "done" if events[-1]["op"] == "done" else "open"
+    info = dict(id=pin, to=last(events, "to"), state=state, **resolve(root, target, cache))
+    if state == "open" and info["anchor"] == "stale":
+        info["hint"] = "Quote gone. Verify the edit, then done or move the pin."
+    if full:
+        info["quote"] = target["quote"]
+        info["changed"] = cache[target["file"]][1] != target["sha256"]
+        info["thread"] = []
+        for event in events:
+            entry = {k: v for k, v in event.items() if k in {"op", "to", "by", "note"}}
+            if "target" in event and event["target"] is not target:
+                old = event["target"]
+                entry.update(at=location(old, old["line"]), quote=old["quote"])
+            info["thread"].append(entry)
+    else:
+        info.update(quote=preview(target["quote"], 120), note=preview(events[0]["note"], 200))
+        latest = last(events, "note")
+        if latest != events[0]["note"]:
+            info["latest"] = preview(latest, 200)
+        if "by" in events[-1]:
+            info["by"] = events[-1]["by"]
+    return info
+
+
+def pin_path(store, pin):
+    check(re.fullmatch("[a-f0-9]{8}", pin), "expected an 8-character pin ID")
+    return store / (pin + ".jsonl")
+
+
+def run(root, store, cmd, args, author):
+    if cmd == "inbox":
+        include_done = "--all" in args
+        args = [arg for arg in args if arg != "--all"]
+        check(len(args) <= 1, "usage: mdpin inbox [TO] [--all]")
+        recipient = agent(args[0]) if args else author
+        cache = {}
+        for path in sorted(store.glob("*.jsonl")):
+            check(pin_path(store, path.stem) == path, "invalid pin filename")
+            events = load(path)
+            if recipient and last(events, "to") != recipient:
+                continue
+            if not include_done and events[-1]["op"] == "done":
+                continue
+            print(compact(describe(root, path.stem, events, cache)))
+        return
+
+    if cmd == "add":
+        while True:
+            pin = secrets.token_hex(4)
+            path = pin_path(store, pin)
+            if not os.path.lexists(path):
+                break
+        events = []
+        event = dict(v=1, op="add", target=select(root, args[0], args[4] if len(args) == 5 else None),
+                     to=agent(args[1]), note=args[2])
+    else:
+        pin = args[0]
+        path = pin_path(store, pin)
+        check(path.exists(), f"unknown pin {pin}")
+        events = load(path)
+        if cmd == "show":
+            print(compact(describe(root, pin, events, {}, full=True)))
+            return
+        check(events[-1]["op"] != "done", "pin already closed")
+        event = dict(op=cmd)
+        if cmd == "pass":
+            event["to"] = agent(args[1])
+        if cmd == "move":
+            event["target"] = select(root, args[1], args[3] if len(args) == 4 else None)
+        elif len(args) == (3 if cmd == "pass" else 2):
+            event["note"] = args[-1]
+    if author:
+        event["by"] = author
+    events.append(event)
+    save(path, events)
+    print(compact(dict(id=pin, op=cmd, to=last(events, "to"))))
+
+
+def main(argv):
+    if not argv or argv[0] in {"help", "-h", "--help"}:
+        print(USAGE)
+        return
+    cmd, *args = argv
+    if cmd == "prompt":
+        print(PROMPT)
+        return
+    arity = {"add": (3, 5), "inbox": (0, 1, 2), "show": (1,), "reply": (2,),
+             "pass": (2, 3), "move": (2, 4), "done": (1, 2)}
+    check(len(args) in arity.get(cmd, ()), "invalid command or arguments, see mdpin --help")
+    if (cmd == "add" and len(args) == 5) or (cmd == "move" and len(args) == 4):
+        check(args[-2] == "--quote", "expected --quote TEXT")
+    note_index = {"add": 2, "pass": 2, "reply": 1, "done": 1}.get(cmd)
+    if note_index is not None and len(args) > note_index:
+        if args[note_index] == "-":
+            args[note_index] = sys.stdin.read().rstrip("\n")
+        check(args[note_index].strip(), "empty note")
+    author = os.environ.get("MDPIN_AGENT") or None
+    if author:
+        agent(author)
+    root = workspace()
+    store = root / ".mdpin"
+    check(not store.is_symlink(), "refusing symlinked .mdpin")
+    if cmd == "add":
+        store.mkdir(exist_ok=True)
+    if not store.exists():
+        check(cmd == "inbox", "no pins in this workspace")
+        return
+    fd = os.open(store, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_SH if cmd in {"show", "inbox"} else fcntl.LOCK_EX)
+        run(root, store, cmd, args, author)
+    finally:
+        os.close(fd)
+
+
+if __name__ == "__main__":
+    try:
+        main(sys.argv[1:])
+    except (OSError, ValueError, RuntimeError) as error:
+        print(compact({"error": str(error)}), file=sys.stderr)
+        sys.exit(1)
